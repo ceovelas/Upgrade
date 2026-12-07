@@ -28,6 +28,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .ttl h1{margin:0;font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;line-height:.92;letter-spacing:-.3px;color:var(--ink);white-space:nowrap}
 .ttl h1 .pk{color:var(--pk)}
 .ttl h1 span{display:block}
+.ttl h1{font-size:min(58px,calc((min(100vw,480px) - 200px) * .2712))}
 .lead{margin:22px auto 0;padding:0 28px;text-align:center;text-wrap:balance;font-size:16px;line-height:1.45;color:var(--mute);max-width:360px}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.half,.half img,.ttl{animation:none}}
@@ -198,8 +199,6 @@ document.getElementById('labelBtn').onclick=()=>{sc.dataset.mode='label';
  document.getElementById('prev').textContent='Закрыть';document.getElementById('next').textContent='К заменам';
  sc.scrollTop=0;ov.classList.add('on');sh.classList.add('on');document.body.style.overflow='hidden'};
 setChips(chips,country);renderGrid();
-function fit(){const h=document.querySelector('.ttl h1');if(!h)return;const W=(h.parentElement.clientWidth-18)*0.96;h.style.fontSize='50px';let m=0;h.querySelectorAll('span').forEach(s=>{s.style.display='inline-block';m=Math.max(m,s.offsetWidth);s.style.display='block'});h.style.fontSize=Math.min(58,50*W/m)+'px'}
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);window.addEventListener('resize',fit);
 </script>
 </body>
 </html>
