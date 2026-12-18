@@ -725,4 +725,6 @@ if(!on){p.style.transition='opacity .3s';p.style.transform='translate('+x+'px,'+
 p.style.transform='translate('+x+'px,'+y+'px)';p.style.width=w+'px';p.style.height=h+'px';p.style.opacity=1}
 n.querySelectorAll('.nl').forEach(function(a){a.addEventListener('mouseenter',function(){to(a)})});
 n.addEventListener('mouseleave',function(){p.style.opacity=0;on=false})})();</script>
+<script>(function(){function fit(){document.querySelectorAll('svg.fword').forEach(function(s){var t=s.querySelector('text');if(!t)return;t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');t.setAttribute('x','0');var b=t.getBBox();if(b.width>10)s.setAttribute('viewBox',(b.x-14)+' 0 '+(b.width+28)+' 214')})}
+fit();if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fit)}addEventListener('load',fit);setTimeout(fit,1500)})();</script>
 </body></html>
