@@ -1,625 +1,717 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>АПГРЕЙД — поток Леры Начевкиной</title>
-<meta name="description" content="Поток на 4 недели: тренировки дома, питание без срывов и чат с Лерой. Старт 24 ноября.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>АПГРЕЙД by leranachevkina. Поток на 4 недели</title>
+<meta name="description" content="Поток на 4 недели: тренировки дома, питание без срывов и чат с Лерой. Запись на второй поток открыта.">
+<meta property="og:title" content="АПГРЕЙД by leranachevkina"><meta property="og:description" content="Минус 5-7 кг и фигура, в которой хочется носить обтягивающее">
+<link rel="icon" href="img/logo.webp"><link rel="stylesheet" href="fonts.css">
 <style>
-/* ---------- мобильная ---------- */
+body{margin:0;background:#fff} a{color:#171314} a:hover{color:#171314}
+.root{font-family:Onest,sans-serif;color:#171314;background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;--vh:clamp(600px,calc(100vh - 84px),940px)}
+.root *{box-sizing:border-box} .root section{position:relative;scroll-margin-top:84px} h1,h2,h3,h4,p{margin:0} button{font-family:Onest,sans-serif}
+.hd{position:sticky;top:0;z-index:50;height:84px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 32px}
+.hd::before{content:"";position:absolute;left:0;right:0;top:0;height:124px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.92) 40%,rgba(255,255,255,.66) 64%,rgba(255,255,255,.26) 82%,rgba(255,255,255,0) 100%);opacity:0;transition:opacity .25s} .hd.sc::before{opacity:1}
+.brand{display:inline-flex;align-items:baseline;gap:7px;text-decoration:none;white-space:nowrap;justify-self:start} .brand strong{font-family:Unbounded,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em} .brand span{font-size:14px;font-weight:500;color:#a49b9f}
+.hd nav{display:flex;align-items:center;gap:clamp(12px,1.9vw,32px)} .mid{display:flex;transition:transform .8s cubic-bezier(.22,1,.36,1)} .mid:hover{transform:rotate(360deg)}
+.nl{position:relative;text-decoration:none;font-size:15px;font-weight:600;padding:6px 0;white-space:nowrap} .roll{display:inline-flex} .sp{width:.3em} .ch{position:relative;display:inline-block;overflow:hidden;line-height:1.35} .ch>span{display:block;transition:transform .46s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i)*24ms)} .ch .dn{position:absolute;inset:0;transform:translateY(100%)}
+.nl:hover .up{transform:translateY(-100%)} .nl:hover .dn{transform:none} .nl b{position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:#171314;transform:scaleX(0);transform-origin:left;transition:transform .46s cubic-bezier(.22,.61,.36,1)} .nl:hover b,.nl.act b{transform:none}
+.sys{justify-self:end;font-family:Unbounded,sans-serif;font-weight:800;font-size:13px;white-space:nowrap;text-decoration:none;background-color:#FCDCE9;border:1.5px solid #000;padding:16px 22px}
+[data-press]{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;--s:1;transform:perspective(520px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .5s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1);background-image:radial-gradient(130px circle at var(--mx) var(--my),rgba(255,255,255,var(--glow,0)),transparent 70%);cursor:pointer}
+[data-press].hov{--glow:.32;transition:transform .22s cubic-bezier(.25,.8,.35,1),background-color .5s,color .5s,box-shadow .55s} .sys.hov,.btn.line.hov,.btn.white.hov,.more.hov{--glow:.85}
+.btns{display:flex;gap:22px;flex-wrap:wrap;justify-content:center} .btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;height:62px;padding:0 32px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.btn.big{height:72px;font-size:19px;padding:0 44px} .btn.dark{background-color:#171314;color:#fff;padding-right:14px;box-shadow:0 20px 34px -22px rgba(23,19,20,.7)} .btn.line{background-color:#fff;border:1.5px solid rgba(23,19,20,.16);box-shadow:0 18px 30px -24px rgba(23,19,20,.5)} .btn.white{background-color:#fff;box-shadow:0 14px 30px -18px rgba(23,19,20,.35)}
+.ar{width:46px;height:46px;border-radius:50%;background:#fff;color:#171314;display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.22,1,.36,1)} .btn.hov .ar{transform:rotate(-45deg)}
+.hero{padding-bottom:40px;background-image:radial-gradient(rgba(0,0,0,.09) 1.2px,transparent 1.4px);background-size:28px 28px;text-align:center}
+.blob{position:absolute;width:340px;height:730px;overflow:visible;pointer-events:none;z-index:0;fill:none;stroke-linecap:round;filter:blur(16px);transition:filter .9s cubic-bezier(.22,1,.36,1);animation:float 11s ease-in-out infinite alternate} .blob path{pointer-events:stroke} .blob:hover{filter:blur(1px)} .blob.l{left:-108px;top:60px} .blob.r{right:-158px;top:200px;animation-delay:-5s}
+@keyframes float{from{transform:translateY(-18px) rotate(-3deg)}to{transform:translateY(22px) rotate(4deg)}}
+.stage{pointer-events:none;position:relative;height:calc(var(--vh)*.74)} .giant{position:absolute;left:5%;top:calc(24px - .86vw);width:90%;height:auto;overflow:visible;font-family:Unbounded,sans-serif;font-weight:800;font-weight:900;font-size:186px;fill:#0c0a0b;animation:ink 1.3s cubic-bezier(.22,1,.36,1) backwards}
+.girl{position:absolute;z-index:2;bottom:0;left:50%;height:80%;transform:translateX(-50%);animation:girl 1.4s cubic-bezier(.22,1,.36,1) .25s backwards;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px rgba(255,255,255,.95)) drop-shadow(0 16px 30px rgba(60,20,40,.16))} .girl img{display:block;height:100%;width:auto;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
+@keyframes girl{from{opacity:0;transform:translateX(-50%) translateY(90px)}} .rise{animation:ink 1.1s cubic-bezier(.22,1,.36,1) 1s backwards} @keyframes ink{from{opacity:0;filter:blur(14px);transform:translateY(24px)}}
+.under{position:relative;z-index:3;margin-top:-40px;padding:0 24px}
+h1,h2{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.035em} h1{font-size:clamp(34px,3.9vw,60px);line-height:1.14} .under p{font-size:21px;font-weight:500;color:#4b4346;margin:14px auto 26px}
+.under p{max-width:1040px;line-height:1.4} .risk{margin-top:20px;font-size:15px;color:#6d6468} .risk b{color:#171314} .risk s{opacity:.6}
+.w{position:relative;display:inline-block;padding:0 .06em;isolation:isolate;white-space:nowrap} .hero .w{animation:ink 1.2s cubic-bezier(.22,1,.36,1) calc(.5s + var(--i)*.09s) backwards}
+.w i{position:absolute;inset:-.02em -.04em;z-index:-1;opacity:0;transform:scale(.92);pointer-events:none;border:1.5px solid #E17BA3;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);background-color:rgba(252,220,233,.6)}
+.w i::after{content:"";position:absolute;inset:-6px;background:radial-gradient(circle,#fff 3px,#E17BA3 3.5px 5px,transparent 5.5px) 0 0/11px 11px no-repeat,radial-gradient(circle,#fff 3px,#E17BA3 3.5px 5px,transparent 5.5px) 100% 0/11px 11px no-repeat,radial-gradient(circle,#fff 3px,#E17BA3 3.5px 5px,transparent 5.5px) 0 100%/11px 11px no-repeat,radial-gradient(circle,#fff 3px,#E17BA3 3.5px 5px,transparent 5.5px) 100% 100%/11px 11px no-repeat}
+.w.on{color:#C0356F} .w.on i{opacity:1;transform:none} .w.se{font-family:'EB Garamond',serif;font-style:italic;font-weight:500;letter-spacing:-.01em;font-size:1.14em}
+h2.hl{font-size:clamp(38px,4.3vw,64px);line-height:1.14} .hl .w{transition:color .8s,opacity 1s cubic-bezier(.22,1,.36,1) calc(var(--i)*.09s),filter 1s cubic-bezier(.22,1,.36,1) calc(var(--i)*.09s)} .js .hl:not(.in) .w{opacity:0;filter:blur(10px)}
+.center{text-align:center}
+.ins,.deco{position:absolute;z-index:4} .ins img,.deco img{display:block;width:100%;transition:filter .8s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.ins img{filter:blur(6px) drop-shadow(0 24px 24px rgba(90,30,55,.2))} .ins img:hover{filter:blur(0) drop-shadow(0 30px 28px rgba(90,30,55,.28));transform:scale(1.08)}
+.i1{width:190px;right:-40px;top:-30px} .i2{width:220px;left:-90px;top:120px} .i3{width:150px;right:2%;top:70px} .i2 img{filter:drop-shadow(0 26px 26px rgba(90,30,55,.22));transform:rotate(-10deg)} .i3 img{filter:drop-shadow(0 26px 26px rgba(90,30,55,.22));transform:rotate(9deg)}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1360px;margin:0 auto;padding:170px 48px 180px}
+.mpic{display:flex;justify-content:center;align-items:center;background:radial-gradient(closest-side,#F9C9DC 0,#FDE6EF 62%,transparent 100%);min-height:560px} .mpic img{width:100%;max-width:580px}
+.mtext h2{margin-bottom:44px} .mtext p{font-size:clamp(21px,1.9vw,27px);line-height:1.55;color:#3d3639;margin-bottom:30px;max-width:620px} .mtext p b{color:#171314;font-weight:700} .mcta{margin-top:46px;display:inline-flex;align-items:center;gap:34px;background:#fff;border-radius:999px;padding:10px 10px 10px 34px;box-shadow:0 30px 60px -30px rgba(90,30,55,.45),0 0 0 1px rgba(23,19,20,.07)} .mprice{line-height:1.25} .mprice strong{font-family:Unbounded,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.03em} .mprice s{font-size:15px;color:#a49b9f;margin-left:6px} .mprice span{white-space:nowrap;display:block;font-size:13px;font-weight:600;color:#6d6468}
+.inside{height:calc(var(--vh)*2.65)} .hold{position:sticky;top:84px;height:var(--vh);overflow:hidden}
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 80%,#fff 100%),linear-gradient(105deg,#fff 42%,#FAD0E0 100%);transition:opacity .45s cubic-bezier(.22,1,.36,1),visibility .45s} .panel.cur{opacity:1;visibility:visible}
+.tick{flex:none;overflow:hidden;height:56px;display:flex;align-items:center;white-space:nowrap;color:#8d8488;font-size:18px;font-weight:600;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)} .run{display:flex;gap:26px;animation:run 70s linear infinite} .run b{font-size:12px;align-self:center} @keyframes run{to{transform:translateX(-25%)}}
+.pin{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:24px;width:100%;padding-left:clamp(32px,4vw,80px)}
+.ptext{align-self:center;padding-bottom:30px} .num{font-family:Unbounded,sans-serif;font-weight:800;font-weight:900;font-size:clamp(56px,7vw,120px);letter-spacing:-.045em;line-height:1.05;white-space:nowrap} .br{color:#8d8488;font-size:21px}
+.tabs{display:flex;gap:10px;margin-top:clamp(14px,3vh,44px);flex-wrap:wrap} .tab{font-weight:700;font-size:15px;color:#171314;border:1.5px solid #171314;border-radius:999px;padding:12px 18px;background-color:#fff} .tab.on{background-color:#F4A9C6}
+.ptext h3{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,66px);letter-spacing:-.04em;margin:clamp(16px,3.4vh,42px) 0 14px;line-height:1.15} .pill{display:inline-block;background:#171314;color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;font-size:17px} .ptext p{font-size:clamp(19px,1.9vw,30px);font-weight:500;line-height:1.4;max-width:640px;margin-top:clamp(14px,2.4vh,26px)}
+.ptext>*{transition:translate .6s cubic-bezier(.22,1,.36,1),opacity .5s cubic-bezier(.22,1,.36,1)} .panel:not(.cur) .ptext>*{translate:0 48px;opacity:0} .panel.past .ptext>*{translate:0 -48px} .panel.cur .ptext>:nth-child(4){transition-delay:.04s} .panel.cur .ptext>:nth-child(5){transition-delay:.08s} .panel.cur .ptext>:nth-child(6){transition-delay:.12s} .panel.cur .ptext>.num,.panel.cur .ptext>.br,.panel.cur .ptext>.tabs{transition-delay:0s} .ptext>.num,.ptext>.br,.ptext>.tabs{transition:none} .panel:not(.cur) .ptext>.num,.panel:not(.cur) .ptext>.br,.panel:not(.cur) .ptext>.tabs{translate:none;opacity:1}
+.part{position:relative;min-height:0;height:100%;transition:transform .75s cubic-bezier(.22,1,.36,1)} .panel:not(.cur) .part{transform:translateY(80px) scale(.97)} .panel.past .part{transform:translateY(-80px) scale(.97)}
+.cut-r{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:108%;object-fit:contain;object-position:right bottom} .cut-b{position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:98%} .p1{} .panel .p0,.panel .p1{z-index:1}
+.kit{position:relative;width:92%;height:100%} .kit img{position:absolute;filter:drop-shadow(0 26px 24px rgba(90,30,55,.25));animation:float 9s ease-in-out infinite alternate} .kit .k1{width:92%;left:0;bottom:10%} .kit .k2{height:62%;right:4%;top:8%;animation-delay:-3s} .kit .k3{width:46%;left:6%;top:12%;animation-delay:-6s}
+.stack{position:relative;height:100%;width:92%} .fc{position:absolute;display:flex;gap:18px;align-items:center;background:#fff;border-radius:28px;padding:26px 34px;box-shadow:0 30px 60px -30px rgba(90,30,55,.4);animation:float 10s ease-in-out infinite alternate} .fc i{width:54px;height:54px;border-radius:18px;background:#F4A9C6;flex:none} .fc b{display:block;font-size:23px} .fc span{font-size:16px;color:#6d6468} .fc.f1{left:0;top:14%} .fc.f2{right:6%;top:40%;animation-delay:-3s} .fc.f3{left:8%;top:66%;animation-delay:-6s} .sstan{position:absolute;right:4%;top:4%;height:30%;filter:drop-shadow(0 20px 20px rgba(90,30,55,.22))}
+.gcards{position:relative;height:94%;width:calc(100% - 56px);max-width:720px;margin:0 auto} .fx{position:absolute;animation:float 9s ease-in-out infinite alternate} .gcards .fx img{display:block;width:100%;aspect-ratio:1;border-radius:26px;box-shadow:0 30px 54px -26px rgba(90,30,55,.5),0 0 0 1px rgba(23,19,20,.06);transition:scale .7s cubic-bezier(.22,1,.36,1),rotate .7s cubic-bezier(.22,1,.36,1)} .gcards .fx:hover{z-index:6} .gcards .fx:hover img{scale:1.07;rotate:0deg}
+.gc1{width:43%;left:0;top:3%} .gc1 img{rotate:-9deg} .gc2{width:41%;right:2%;top:0;animation-delay:-3s!important} .gc2 img{rotate:8deg} .gc3{width:38%;left:4%;bottom:3%;animation-delay:-5s!important} .gc3 img{rotate:5deg} .gc4{width:60%;right:8%;bottom:9%;z-index:3;animation-delay:-7s!important} .gc4::before{content:"";position:absolute;inset:-18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(233,90,150,.55),transparent);animation:glow 3.4s ease-in-out infinite} .gc4 img{rotate:-3deg} @keyframes glow{50%{opacity:.45;scale:.9}}
+.coll{position:relative;height:96%;max-width:640px;width:94%;margin:0 auto} .coll img{display:block;width:100%} .coll b{display:block;font-size:clamp(14px,1.35vw,18px);margin:10px 6px 0} .coll span{display:block;font-size:13px;color:#6d6468;margin:2px 6px 4px} .coll .fx{background:#fff;border-radius:26px;padding:10px;box-shadow:0 30px 54px -28px rgba(90,30,55,.5)} .coll .fx.k1 img{border-radius:18px} .k1{width:56%;right:0;top:4%} .coll .fx.k2{width:34%;left:4%;top:8%;padding:6px;border-radius:50%;animation-delay:-3s} .k2 img{border-radius:50%;aspect-ratio:1;object-fit:cover} .coll .fx.k3{width:auto;left:3%;bottom:2%;z-index:3;animation-delay:-5s} .coll .k3 img{width:auto;height:calc(var(--vh)*.32);border-radius:18px} .coll .fx.k4{right:2%;bottom:14%;padding:14px 16px 10px;animation-delay:-7s}
+.result{padding:190px 40px 180px} .rtitle{text-align:center} .rtitle h2{font-size:clamp(44px,6vw,92px);letter-spacing:-.045em;line-height:1} .rtitle span{display:block;font-family:'EB Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(46px,5.4vw,82px);line-height:.8;color:#C0356F}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1080px;margin:84px auto 0} .box{position:relative;border:1.5px solid rgba(23,19,20,.18);border-radius:32px;background:#F7F4F5;padding:62px 40px 46px} .box.after{background:#FCDCE9;border:2px solid #D94A87;box-shadow:0 40px 70px -40px rgba(192,53,111,.6)}
+.box em{position:absolute;top:-21px;left:40px;font-style:normal;font-weight:800;font-size:19px;border:1.5px solid #171314;border-radius:999px;background:#fff;padding:8px 26px} .box.after em{background:#171314;color:#fff}
+.box h3{font-family:Unbounded,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.02em;margin-bottom:34px} .box ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column} .box li{display:flex;gap:16px;align-items:center;min-height:88px;border-top:1px solid rgba(23,19,20,.1);font-size:21px;font-weight:500;line-height:1.35;color:#6d6468} .box.after li{color:#171314;font-weight:700;border-color:rgba(192,53,111,.22)} .box li span{width:32px;height:32px;flex:none;border-radius:50%;background:#e6e0e3;color:#8d8488;display:flex;align-items:center;justify-content:center;font-size:14px} .box.after li span{background:#171314;color:#fff} .rbtn{margin-top:54px}
+.reviews{margin:0 14px;background:#F5F1F3;border-radius:44px;padding:100px clamp(18px,2.6vw,44px) 56px} .reviews h2{margin-bottom:58px}
+.rrow{display:grid;gap:18px;max-width:1360px;margin:0 auto 18px;align-items:stretch} .r3{grid-template-columns:1.05fr 1.15fr .8fr} .r2{grid-template-columns:1.44fr 1.034fr;align-items:start}
+.rv{background:#fff;border-radius:28px;padding:30px;border:1px solid rgba(23,19,20,.06);box-shadow:0 26px 44px -36px rgba(90,30,55,.45);min-width:0} .rv p{font-size:17px;line-height:1.6;margin-top:22px} .rv mark{background:#FCDCE9;color:inherit;font-weight:700;padding:1px 3px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rv.short{display:flex;flex-direction:column} .rv.short p{font-size:clamp(22px,2.1vw,30px);line-height:1.35;font-weight:600;margin:auto 0;padding-top:24px}
+.who{display:flex;gap:14px;align-items:center} .ava{width:68px;height:68px;border-radius:50%;object-fit:cover;flex:none} .who b{font-size:19px} .src{margin-left:auto;align-self:flex-start;font-size:14px;color:#a49b9f;white-space:nowrap}
+.rv.shot{padding:14px} .rv.shot h4{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(18px,1.8vw,26px);letter-spacing:-.02em;padding:14px 14px 20px} .rv.shot img{display:block;width:100%;border-radius:18px}
+.price{padding:190px 14px 150px;overflow:hidden} .pword{text-align:center;font-size:52px;font-weight:500;letter-spacing:-.03em;color:#5a5155;margin-top:56px} .psub{font-size:17px;margin-top:12px;color:#4b4346} .psub i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#D94A87;margin-right:6px;animation:pulse 2s ease-in-out infinite} @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(217,74,135,.18)}}
+.switch{display:flex;width:max-content;margin:24px auto 0;background:#F1ECEE;border-radius:999px;padding:5px;gap:4px} .switch button{border:0;background:transparent;border-radius:999px;padding:11px 24px;font-weight:700;font-size:15px;color:#6d6468;cursor:pointer;transition:background .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)} .switch button.on{background:#fff;color:#171314;box-shadow:0 6px 14px -8px rgba(23,19,20,.4)}
+[data-cur=byn]{display:none} .byn [data-cur=byn]{display:inline} .byn [data-cur=rub]{display:none}
+.plans{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1260px;margin:64px auto 0;background:#F5F1F3;border-radius:44px;padding:34px 16px 16px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:30px;padding:34px 28px 18px;border:1px solid rgba(23,19,20,.07);box-shadow:0 26px 44px -34px rgba(90,30,55,.4);transition:translate .7s cubic-bezier(.22,1,.36,1),box-shadow .7s cubic-bezier(.22,1,.36,1),opacity 1s,filter 1s} .plan:hover{translate:0 -10px;box-shadow:0 46px 70px -36px rgba(90,30,55,.55)}
+.plan.main{background:linear-gradient(170deg,#FFF0F6 0,#FCDCE9 45%,#F8C3D9 100%);border:2px solid #D94A87} .plan.vip{background:linear-gradient(170deg,#3b1a2b 0,#1c0f16 55%,#120d0f 100%);color:#fff;border:2px solid #7a3455}
+.stab{position:absolute;left:50%;top:-17px;translate:-50% 0;white-space:nowrap;background:#fff;color:#C0356F;border:1.5px solid #D94A87;border-radius:999px;padding:7px 18px;font-size:14px;font-weight:800;box-shadow:0 10px 18px -12px rgba(90,30,55,.5)}
+.art{position:absolute;right:-4px;top:30px;width:118px;max-height:112px;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(60,20,40,.28));rotate:8deg;transition:rotate .8s cubic-bezier(.22,1,.36,1),scale .8s cubic-bezier(.22,1,.36,1);pointer-events:none} .plan:hover .art{rotate:-4deg;scale:1.14}
+.ptop{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-right:96px;min-height:74px} .plan h3{font-family:Unbounded,sans-serif;font-weight:800;font-size:29px;letter-spacing:-.02em} .badge{font-size:13px;font-weight:800;border-radius:999px;padding:6px 13px;background:#171314;color:#fff} .vip .badge{background:#F4A9C6;color:#171314}
+.for{font-size:16px;font-weight:500;line-height:1.4;margin-top:14px;min-height:46px;opacity:.82} .cost{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(32px,3.1vw,44px);letter-spacing:-.04em;margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:56px} .cost s{font-size:19px;opacity:.45} .sub{font-size:14px;font-weight:600;opacity:.68;margin-top:2px}
+.plan ul{list-style:none;margin:26px 0 0;padding:22px 0 0;border-top:1px solid rgba(127,100,112,.22);display:flex;flex-direction:column;gap:13px;font-size:16px;font-weight:500} .plan li{display:flex;gap:11px;align-items:center} .plan li span{width:22px;height:22px;flex:none;border-radius:50%;background:#171314;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px} .plan.vip li span{background:#F4A9C6;color:#171314} .plan li.all{font-weight:800} .plan li.all span{background:transparent!important;color:inherit!important;font-size:15px}
+.xgap{height:26px} .plan li.x{display:none} .plan.open li.x{display:flex;animation:ink .6s cubic-bezier(.22,1,.36,1) backwards} .xbtn{align-self:flex-start;margin:14px 0 20px;background:none;border:0;padding:6px 0;color:inherit;opacity:.65;font-weight:700;font-size:14px;cursor:pointer}
+.strip{margin-top:auto;border-radius:16px;padding:15px 18px;background:#F5F1F3;font-size:15px} .main .strip{background:#fff} .vip .strip{background:rgba(244,169,198,.16)}
+.pbtns{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px} .pbtn,.qbtn{height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;text-decoration:none} .pbtn{background-color:#171314;color:#fff} .pbtn:hover{color:#fff} .qbtn{background-color:#F1ECEE;padding:0 18px} .main .qbtn{background-color:#fff} .vip .pbtn{background-color:#F4A9C6;color:#171314} .vip .qbtn{background-color:rgba(255,255,255,.12);color:#fff}
+.deco img{filter:drop-shadow(0 30px 28px rgba(90,30,55,.25))} .deco{z-index:3} .d1{width:170px;left:-22px;top:210px} .d1 img{rotate:-12deg} .d2{width:96px;right:40px;top:230px} .d2 img{rotate:11deg} .fine{font-size:13px;color:#8d8488;margin-top:22px}
+.root .app{margin:0 14px 14px;border-radius:32px;background:linear-gradient(120deg,#F6F2F3 30%,#FBE1EA)} .app{display:grid;grid-template-columns:1fr 1fr;padding:0 0 0 max(48px,calc(50% - 640px));overflow:hidden;height:800px} .atext{align-self:center;position:relative;z-index:3} .aicon{display:block;width:96px;height:96px;border-radius:24px;margin-bottom:30px;box-shadow:0 24px 40px -22px rgba(90,30,55,.7)} .atext p{font-size:22px;font-weight:500;line-height:1.5;color:#3d3639;margin:26px 0 24px;max-width:470px} .soon{display:inline-block;background:#FCDCE9;border-radius:999px;padding:12px 22px;font-weight:700;font-size:16px} .atext .btns{justify-content:flex-start;margin-top:30px}
+.aright{position:relative;} .glow{position:absolute;left:4%;top:12%;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#F6ADC9,#FBD3E2 55%,transparent)} .mock{-webkit-mask-image:none;mask-image:none;position:absolute;top:70px;width:min(880px,60vw);max-width:none;left:calc(100% - min(880px,60vw)*.695)}
+.ft{padding:40px 14px 14px;overflow:hidden} .fbox{position:relative;border-radius:44px;background:#fff;box-shadow:0 0 0 1px rgba(23,19,20,.07),0 -30px 70px -40px rgba(90,30,55,.45);padding:66px 40px 32px;will-change:transform} .fwrap{padding-top:8px} .fword{display:block;width:100%;height:auto;overflow:visible;font-family:Unbounded,sans-serif;font-weight:800;font-weight:900;font-size:186px;will-change:transform}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-top:56px} .fcols div{display:flex;flex-direction:column;gap:15px;align-items:flex-start} .fcols a:not(.brand){text-decoration:none;font-size:16px;font-weight:600} .fcols h4{font-size:14px;color:#8d8488;font-weight:600} .fcols p{color:#5a5155;max-width:320px;line-height:1.6}
+.fbot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #eee9eb;margin-top:48px;padding-top:26px;font-size:14px;color:#8d8488}
+.js [data-r]:not(.in){opacity:0;filter:blur(10px);translate:0 34px} [data-r]:not(.plan){transition:opacity 1s cubic-bezier(.22,1,.36,1),filter 1s cubic-bezier(.22,1,.36,1),translate 1s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.root *{animation:none!important;transition:none!important}}
+.btn{gap:0}
+.btn.dark{padding:0 40px;background-color:#171314}
+.btn.big.dark{padding:0 52px}
+.btn.dark.hov{background-color:#F4A9C6;color:#171314}
+.tlink{display:inline-flex;align-items:center;height:72px;padding:0 10px;font-weight:600;font-size:17px;color:#6d6468;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(23,19,20,.25);transition:color .3s,text-decoration-color .3s}
+.tlink:hover{color:#171314;text-decoration-color:#171314}
+.btns{align-items:center;gap:18px}
+.mcta{padding:10px 10px 10px 34px}
+.strip{background:none;padding:0;text-align:center;font-size:16px;color:#171314;border-radius:0;margin-bottom:2px}
+.strip b{font-weight:700}
+.pbtns{grid-template-columns:1fr}
+.pbtn{height:64px;border-radius:999px;font-size:17px}
+.fan{position:relative;height:100%;width:min(600px,90%);margin:0 auto 0 0}
+.fan .fcd{position:absolute;left:var(--l);top:var(--t);width:var(--w);transform:translateY(40px) rotate(0deg);opacity:0;transform-origin:50% 90%;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .6s,z-index 0s .2s}
+.panel.cur .fan .fcd{opacity:1;transform:rotate(var(--r))}
+.panel.cur .fan .fcd:hover{z-index:9;transition-delay:0s;transform:translateY(-20px) rotate(calc(var(--r) * .4))}
+.fan .fcd img{display:block;width:100%;border-radius:22px;box-shadow:0 34px 60px -28px rgba(90,30,55,.55),0 0 0 1px rgba(23,19,20,.06)}
+.gfan .fcd.a{--l:0%;--t:32%;--w:30%;--r:-9deg}
+.gfan .fcd.b{--l:23%;--t:19%;--w:30%;--r:-3deg}
+.gfan .fcd.c{--l:46%;--t:4%;--w:38%;--r:4deg;z-index:4}
+.gfan .fcd.d{--l:71%;--t:27%;--w:28%;--r:9deg}
+.gfan .fcd.c::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(233,90,150,.5),transparent);animation:glow 3.4s ease-in-out infinite}
+.cfan .fcd.a{--l:0%;--t:32%;--w:40%;--r:-7deg}
+.cfan .fcd.b{--l:31%;--t:5%;--w:35%;--r:0deg;z-index:4}
+.cfan .fcd.c{--l:62%;--t:28%;--w:35%;--r:7deg}
+.cfan .lb{position:absolute;top:-16px;z-index:5;white-space:nowrap;background:#fff;color:#171314;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;box-shadow:0 14px 28px -14px rgba(90,30,55,.5)}
+.cfan .lb.l{left:10px}.cfan .lb.r{right:10px}
+.cfan .fcd.b .lb{left:50%;transform:translateX(-50%)}
+.reg{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(23,19,20,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
+.reg.on{opacity:1;pointer-events:auto}
+.regc{position:relative;width:min(560px,92vw);background:#fff;border-radius:32px;padding:44px 44px 30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.5);transform:translateY(24px) scale(.97);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.reg.on .regc{transform:none}
+.rx{position:absolute;right:18px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:#F5F1F3;font-size:26px;line-height:1;cursor:pointer;color:#171314}
+.rprog{display:flex;gap:8px;margin-bottom:26px;padding-right:56px}
+.rprog i{flex:1;height:5px;border-radius:5px;background:#EFE8EB;transition:background .4s}
+.rprog i.on{background:#E95A96}
+.rs{display:none}.rs.on{display:block;animation:ink .5s both}
+.rs h3{font-size:30px;line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+.rp{font-size:17px;line-height:1.45;color:#6d6468;margin:0 0 20px}
+.regc label{display:block;font-size:15px;font-weight:600;color:#6d6468;margin-top:14px}
+.regc input{display:block;width:100%;height:60px;margin-top:8px;border:1.5px solid rgba(23,19,20,.14);border-radius:18px;padding:0 20px;font:inherit;font-size:18px;color:#171314;outline:0;transition:border-color .25s,box-shadow .25s}
+.regc input:focus{border-color:#E95A96;box-shadow:0 0 0 4px rgba(233,90,150,.16)}
+.chips{display:grid;gap:10px;margin-top:6px}
+.chips button{height:60px;border-radius:18px;border:1.5px solid rgba(23,19,20,.14);background:#fff;font:inherit;font-weight:700;font-size:18px;color:#171314;text-align:left;padding:0 22px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .25s,border-color .25s}
+.chips button:hover{border-color:#171314}
+.chips button.on{background:#FCDCE9;border-color:#E95A96}
+.chips button span{font-weight:600;color:#6d6468}
+.rerr{min-height:20px;margin:12px 0 0;font-size:15px;color:#C0356F;font-weight:600}
+.rnav{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.rback{border:0;background:none;font:inherit;font-weight:600;font-size:16px;color:#6d6468;cursor:pointer;text-decoration:underline;text-underline-offset:5px;visibility:hidden}
+.rnext{height:62px}
+.rbot{margin-top:6px}
+.rfine{font-size:13px;line-height:1.4;color:#9a9094;margin:18px 0 0}
 
-body{margin:0;background:#EDE6E0;-webkit-tap-highlight-color:transparent}
-.qa summary{list-style:none}
-.menu summary{list-style:none}
-.menu summary::-webkit-details-marker{display:none}
-.menu .b1,.menu .b2,.menu .b3{transition:transform .25s ease,opacity .2s}
-.menu[open] .b1{transform:translateY(6px) rotate(45deg)}
-.menu[open] .b2{opacity:0}
-.menu[open] .b3{transform:translateY(-6px) rotate(-45deg)}
-@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.menu[open] .drawer{animation:drop .25s ease both}
+.under h1{font-size:clamp(30px,2.85vw,44px);max-width:1020px;margin-left:auto;margin-right:auto}
+.stage{height:calc(var(--vh)*.70)}
+
+.girl{height:84%}
+.mpic{min-height:0;background:radial-gradient(closest-side,#F9D0E0 0,#FDE9F1 58%,transparent 100%)}
+.mpic img{width:auto;max-width:none;height:min(80vh,780px);filter:drop-shadow(0 22px 34px rgba(120,30,70,.16))}
+.pcard{position:absolute;margin:0;border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -18px rgba(120,30,70,.28),0 0 0 1px rgba(255,255,255,.7)}
+.pcard img{display:block;width:100%;height:100%;object-fit:cover}
+.pbk{position:absolute;border-radius:34px;background:#F4A9C6;opacity:.55}
+.rk{right:13%;bottom:5%;height:90%;aspect-ratio:1000/1587}
+.rkb{right:8%;bottom:11%;height:84%;aspect-ratio:1000/1587;transform:rotate(5deg)}
+.tb{right:5%;top:50%;translate:0 -50%;width:min(94%,620px);aspect-ratio:1000/1014}
+.tbb{right:0;top:50%;translate:0 -46%;width:min(88%,580px);aspect-ratio:1000/1014;transform:rotate(-4deg)}
+.tg{position:absolute;left:-1%;bottom:6%;width:23%;z-index:3;transform:rotate(-7deg);filter:drop-shadow(0 18px 24px rgba(120,30,70,.3))}
+.tg img{display:block;width:100%;height:auto;border-radius:6px}
+
+/* hero */
+.under p.rise{font-size:19px;max-width:900px}
+.under h1{max-width:1060px}
+.girl{bottom:-26px;height:90%}
+.stage{height:calc(var(--vh)*.575)}
+.btns.rise .btn{height:60px}
+.under h1{font-size:clamp(30px,2.7vw,41px)!important}
+.under p.rise{margin:10px auto 20px}
+.note{position:relative;width:min(600px,92%);margin:24px auto 0;padding:13px 26px 13px 104px;text-align:left;background:#fff;border:2px dotted #E95A96;border-radius:20px;box-shadow:0 22px 40px -30px rgba(120,30,70,.4)}
+.note .nt{display:flex;flex-direction:column;gap:3px}
+.note b{font-size:17px;line-height:1.3;font-weight:700;color:#171314}
+.note .nt span{font-size:14px;color:#6d6468}
+.ngift{position:absolute;left:12px;top:50%;width:78px;translate:0 -50%;rotate:-7deg;filter:drop-shadow(0 12px 10px rgba(90,20,40,.3))}
+.clip{position:absolute;right:26px;top:-26px;width:26px;height:64px;rotate:16deg;pointer-events:none}
+.clip svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 3px rgba(0,0,0,.18))}
+/* decor */
+.dc{position:absolute;pointer-events:none;z-index:4}
+.dc img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 18px rgba(90,20,40,.28));animation:sway 8s ease-in-out infinite}
+@keyframes sway{50%{transform:translateY(-9px) rotate(2.5deg)}}
+.dh1{left:11%;top:60%;width:128px;rotate:-16deg}
+.dh2{right:7%;top:62%;width:140px;rotate:14deg}.dh2 img{animation-delay:-3s}
+.method{position:relative}
+.dm1{left:1%;top:150px;width:260px;rotate:-8deg;z-index:0}
+.dr1{left:-16px;top:-30px;width:132px;rotate:-24deg}
+.dr2{right:26px;top:-46px;width:170px;rotate:12deg}
+.dgar{left:50%;translate:-50% 0;top:-4px;width:min(780px,70%);z-index:1}.dgar img{animation:none}
+.dg{left:-2%;bottom:5%;width:112px;rotate:-10deg}
+.price{position:relative}
+.d2{width:210px!important;right:34px!important;top:150px!important}.d2 img{rotate:0deg!important}
+/* method */
+.method{grid-template-columns:1.08fr .92fr}
+.mpic{min-height:0;justify-content:center}
+.mpic img{height:min(94vh,940px)}
+.mtext p{max-width:640px}
+/* modules */
+.root{--u:calc(var(--vh)/816)}
+.pin{grid-template-columns:minmax(560px,.78fr) minmax(0,1.22fr)!important}
+.num{font-size:clamp(48px,5.4vw,84px)!important}
+.part{position:relative}
+.fimg{position:absolute;margin:0;right:0;bottom:0;top:0;display:flex;align-items:center;justify-content:flex-end}
+.fimg img{display:block;width:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+.f1 img{height:calc(var(--u)*720);max-width:none;margin-right:2%}
+.f2 img{height:calc(var(--u)*690);max-width:none;margin-right:0}
+.gg{position:absolute;right:calc(var(--u)*34);top:50%;translate:0 -50%;width:calc(var(--u)*650);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*18)}
+.gg img{display:block;width:100%;border-radius:calc(var(--u)*22);box-shadow:0 26px 40px -24px rgba(90,30,55,.5)}
+.cc{position:absolute;right:calc(var(--u)*30);top:50%;translate:0 -50%;width:calc(var(--u)*776);height:calc(var(--u)*680)}
+.cc img{position:absolute;display:block;border-radius:calc(var(--u)*20);box-shadow:0 26px 40px -24px rgba(90,30,55,.5)}
+.c-live{left:0;top:0;width:calc(var(--u)*420)}
+.c-c1{left:calc(var(--u)*50);top:calc(var(--u)*326);width:calc(var(--u)*300)}
+.c-c2{left:calc(var(--u)*436);top:calc(var(--u)*60);width:calc(var(--u)*340)}
+/* reviews */
+.rv p{font-size:17px;line-height:1.6;font-weight:400;margin-top:22px}
+.rv.short p{font-size:17px;line-height:1.6;font-weight:400;margin:22px 0 0;padding:0}
+.rv p.cl{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.rv.open p.cl{display:block;-webkit-line-clamp:unset}
+.more{align-self:flex-start;margin-top:14px;background:none;border:0;padding:6px 0;font:inherit;font-weight:700;font-size:15px;color:#D94A87;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(217,74,135,.4)}
+.more:hover{text-decoration-color:#D94A87}
+.rv:not(.shot){display:flex;flex-direction:column}
+/* tariffs */
+.strip{margin-top:auto;height:58px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#F5F1F3;padding:0 18px;font-size:15px;text-align:center;margin-bottom:0}
+.main .strip{background:#fff}.vip .strip{background:rgba(244,169,198,.16)}
+.strip b{font-weight:700}
+.pbtn{border-radius:999px!important}
+.plan.vip .for{padding-right:70px}
+/* registration */
+.regc{padding:40px 44px 30px}
+.rhead{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#7a6e72;padding-right:56px}
+.rbar{margin:10px 0 26px;height:6px;border-radius:99px;background:#EFE8EB;overflow:hidden}
+.rbar i{display:block;height:100%;width:25%;border-radius:99px;background:#E95A96;transition:width .45s cubic-bezier(.22,1,.36,1)}
+.rs .sub2{font-size:16px;color:#6d6468;margin:0 0 14px}
+.chips.m button{height:56px;font-size:17px;justify-content:flex-start;gap:14px}
+.chips.m button::before{content:"";flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(23,19,20,.25);background:#fff;transition:all .25s}
+.chips.m button.on::before{background:#171314;border-color:#171314;box-shadow:inset 0 0 0 4px #FCDCE9}
+.rnext.off{opacity:.38;pointer-events:none}
+.rdone{position:relative}
+.rdone .seal{width:92px;margin:0 0 18px;filter:drop-shadow(0 14px 12px rgba(90,20,40,.35));rotate:-8deg}
+.rdone h3 span{color:#E95A96}
+.rback{border:0;background:none;font:inherit;font-weight:700;font-size:16px;color:#6d6468;cursor:pointer;padding:0 18px}
+
+.vip .strip{color:#fff}
+.girl img{-webkit-mask-image:linear-gradient(#000 58%,transparent 93%)!important;mask-image:linear-gradient(#000 58%,transparent 93%)!important}
+/* v8: hero shift + Liquid-style new year */
+.girl{left:44.5%!important}
+/* snow */
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.snow i{position:absolute;top:-30px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 35%,rgba(240,170,200,.0) 70%);box-shadow:0 0 0 1px rgba(230,150,185,.28);opacity:.9;animation:snowf var(--d) linear infinite;animation-delay:var(--l)}
+@keyframes snowf{0%{transform:translate(0,-30px)}50%{transform:translate(var(--x),46vh)}100%{transform:translate(0,96vh)}}
+/* garland hangs from top of tariffs like Liquid wreath */
+.dgar{top:-34px!important;width:min(820px,58%)!important}.price .d2{display:none!important}
+/* candy cane border on main plan */
+.plan.main{border:0!important;background:linear-gradient(170deg,#FFF0F6 0,#FBD7E6 45%,#F8C3D9 100%) padding-box,repeating-linear-gradient(135deg,#9a2346 0 11px,#fff 11px 22px) border-box;border:7px solid transparent!important}
+.stab{display:flex;align-items:center;gap:8px;z-index:3}
+.sbow{width:34px;height:auto;margin:-14px -8px -10px 0;filter:drop-shadow(0 4px 5px rgba(90,20,40,.3))}
+.plan.vip .stab{border-color:#9a2346;color:#9a2346}
+.plan.main .stab{border-color:#9a2346;color:#9a2346}
+/* v9 */
+.girl{left:50%!important}
+.f1 img{margin-right:calc(var(--u)*210)!important}
+.snow i{animation-duration:calc(var(--d)*1.9)!important}
+/* reviews fade into tariffs */
+.reviews{padding-bottom:0!important;position:relative;z-index:1}
+.reviews .r2{max-height:300px;overflow:hidden;margin-bottom:0;-webkit-mask-image:linear-gradient(#000 38%,transparent 96%);mask-image:linear-gradient(#000 38%,transparent 96%)}
+.reviews .r2 .rv{pointer-events:none}
+.reviews::after{content:"";display:block;height:130px}
+.price{margin:-96px 14px 0!important;padding:150px 0 150px!important;position:relative;z-index:2;background:#fff;border-radius:44px 44px 0 0;box-shadow:0 -40px 70px -34px rgba(110,40,70,.28),0 -1px 0 rgba(120,60,90,.07)}
+.price .snow{z-index:1}
+.dseal{left:50%;translate:-50% 0;top:-38px;width:84px;z-index:5}.dseal img{animation:none;filter:drop-shadow(0 8px 10px rgba(90,20,40,.35))}
+.dgar{display:none!important}
+/* plan: note under button, badge in base, all-row */
+.snote{margin:12px 0 0;text-align:center;font-size:13px;line-height:1.3;color:#8d8288;font-weight:500}
+.plan.vip .snote{color:rgba(255,255,255,.55)}
+.plan.base .badge,.plan .badge.soft{background:#EFE9EC;color:#5a5155}
+.plan li.all{background:rgba(23,19,20,.055);border-radius:14px;padding:9px 12px;margin:-4px -12px 0}
+.plan.main li.all{background:rgba(255,255,255,.6)}
+.plan.vip li.all{background:rgba(255,255,255,.09)}
+.plan li.all span{background:transparent!important;color:inherit!important;width:22px;font-size:15px}
+.price{overflow-x:clip!important;overflow-y:visible!important}
+.plan .pbtns{margin-top:auto!important;padding-top:10px}.plan .xgap{display:none}
+
+.rall{display:block;position:relative;z-index:3;margin:-96px auto 0;height:52px;padding:0 28px;border:0;border-radius:999px;background:#171314;color:#fff;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 14px 26px -12px rgba(30,10,20,.5);transition:translate .4s,background .3s}
+.rall:hover{translate:0 -3px;background:#2a2124}
+.reviews.all .r2{max-height:none;-webkit-mask-image:none;mask-image:none}
+.reviews.all .r2 .rv{pointer-events:auto}
+.reviews.all .rall{margin-top:26px}
+.f1 img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 32%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 32%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
+/* v9 fixes: hero lower, method wider, trainings collage, dates, preloader */
+.stage{height:calc(var(--vh)*.575 + 40px)!important}
+.girl{height:calc(var(--vh)*.5175)!important}
+.note{margin-top:18px!important}
+.btns.rise .btn{height:58px!important}
+.note .nt span.dt{display:block;margin-top:3px;font-size:13px;font-weight:700;color:#D63F82}
+.method{grid-template-columns:.8fr 1.2fr!important;gap:24px!important}
+.mpic{justify-content:flex-end!important}
+.mtext p{max-width:790px!important}
+.mtext h2{max-width:none!important}
+.trg{position:absolute;right:calc(var(--u)*26);top:50%;translate:0 -50%;width:calc(var(--u)*700);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*16);align-items:start}
+.trg figure{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:1/1;background:#f3eef0;box-shadow:0 34px 54px -34px rgba(90,30,55,.6),0 0 0 1px rgba(23,19,20,.05)}
+.trg figure:nth-child(even){translate:0 calc(var(--u)*38)}
+.trg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.trg figure:hover img{transform:scale(1.05)}
+.pre{position:fixed;inset:0;z-index:999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s}
+.pre.gone{opacity:0;visibility:hidden;pointer-events:none}
+.pre .pl{display:flex;flex-direction:column;align-items:center;gap:24px}
+.pre img{width:78px;height:auto;border-radius:20px;animation:prp 1.8s ease-in-out infinite}
+.pre i{display:block;width:120px;height:3px;border-radius:3px;background:#f6e3ea;overflow:hidden;position:relative}
+.pre i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:#E95A96;border-radius:3px;animation:prl 1.15s ease-in-out infinite}
+@keyframes prp{50%{transform:scale(1.07)}}
+@keyframes prl{0%{translate:-100% 0}100%{translate:240% 0}}
+.pre:not(.gone) ~ * :is(.giant,.girl,.rise){animation-play-state:paused!important}
 html{scroll-behavior:smooth}
-.qa summary::-webkit-details-marker{display:none}
-.qa .pl{transition:transform .25s ease}
-.qa[open] .pl{transform:rotate(45deg)}
-a{color:#2A211F}a:hover{color:#B5737A}
-*{box-sizing:border-box}
-.u{font-family:'Unbounded',sans-serif}
-@keyframes wordIn{from{transform:translateY(24px);opacity:0;letter-spacing:.04em}to{transform:none;opacity:1}}
-@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-@keyframes rv{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes spinIn{from{transform:rotate(-90deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
-.word{animation:wordIn 1.2s cubic-bezier(.2,.7,.2,1) both}
-.bg{animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}
-.lib{scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.lib::-webkit-scrollbar{display:none}
-.lib > *{scroll-snap-align:start;animation:peek 5s ease-in-out 1.5s infinite}
-@keyframes peek{0%,72%,100%{transform:none}82%{transform:translateX(-22px)}}
-@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(4px)}}
-.nudge svg{animation:nudge 1.2s ease-in-out infinite}
-@supports (animation-timeline: view()){
-.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+.under{margin-top:-58px!important}
+.under p.rise{margin:8px auto 16px!important}
+.note{margin-top:14px!important}
+.trg{width:calc(var(--u)*650)!important}
+/* v9c */
+.method{grid-template-columns:max-content 1fr!important;gap:84px!important;padding-left:16px!important}
+.mpic{justify-content:flex-start!important;margin-left:44px}
+.snow i{border-radius:0!important;box-shadow:none!important;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e58aaf' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.4-2M12 5.5l2.4-2M12 18.5l-2.4 2M12 18.5l2.4 2M5 8.5l.6 3M5 8.5l3-.6M19 15.5l-.6-3M19 15.5l-3 .6M5 15.5l3 .6M5 15.5l.6-3M19 8.5l-3-.6M19 8.5l-.6 3'/%3E%3C/svg%3E") center/contain no-repeat!important}
+.trg{display:flex!important;flex-direction:column!important;gap:0!important;width:calc((var(--vh) - 186px)*.42)!important;height:auto!important;overflow:visible!important;right:calc(var(--u)*200)!important;top:53%!important;-webkit-mask-image:none!important;mask-image:none!important}
+.tc{display:block;animation:none!important;transform:none!important}
+.tc.b,.trg .dup{display:none!important}
+.trg figure,.trg figure:nth-child(even){aspect-ratio:1.7/1!important;width:100%!important;margin:0 0 12px!important;flex:none;rotate:none!important;translate:none!important;border:0!important;border-radius:22px;box-shadow:0 22px 34px -20px rgba(90,30,55,.55)}
+.trg .tc figure:nth-child(4){margin-bottom:0!important}
+.mtext h2{text-wrap:balance}
+.snow i{animation:snowf var(--d) linear infinite,snows var(--w) ease-in-out infinite alternate!important}
+@keyframes snowf{0%{translate:0 -30px}100%{translate:var(--x) 104vh}}
+@keyframes snows{0%{transform:translateX(-16px) rotate(-30deg)}100%{transform:translateX(16px) rotate(40deg)}}
+
+.pmock{display:none}
+
+.cs{display:contents}
+@media (max-width:900px){.root{--vh:640px;--u:.78px}
+.hd{padding:0 14px!important;height:54px!important;grid-template-columns:1fr auto!important}.hd nav{display:none!important}
+.hd .sys{height:36px;padding:0 14px;font-size:11px;display:flex;align-items:center;line-height:1;border-radius:0}
+.hd .brand span{font-size:11px!important}.hd .brand strong{font-size:17px!important}.hd .brand{gap:5px}.hd .sys{justify-self:end!important}
+.blob{display:none}
+/* hero */
+.stage{height:400px!important}
+.giant{left:2%!important;width:96%!important;top:46px!important}
+.girl{height:350px!important;bottom:-48px!important}
+.under{margin-top:-42px!important;padding:0 18px!important}
+.under h1{font-size:27px!important;line-height:1.16}
+.under p.rise{font-size:16px!important;margin:10px auto 18px!important;max-width:320px}
+.btns.rise .btn{height:56px!important;width:100%;max-width:340px}
+.note{width:100%!important;display:grid!important;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:9px 12px!important;margin-top:14px!important;border-radius:16px!important}
+.note b{font-size:12.5px;line-height:1.25}.note .nt span{font-size:11px;line-height:1.3}.note .nt span.dt{font-size:11px;margin-top:3px}
+.ngift{position:static!important;translate:none!important;width:40px!important;left:auto!important;rotate:-6deg}
+.clip{display:none!important}
+/* method */
+.method{grid-template-columns:1fr!important;padding:60px 20px 64px!important;gap:0!important;display:grid!important}
+.mtext{display:contents!important}
+.mtext h2{order:1;font-size:38px!important;margin:0 0 6px!important}
+.mpic{order:2;justify-content:center!important;margin:0 -20px!important;background:radial-gradient(closest-side,#F9C9DC 0,#FDE6EF 62%,transparent 100%)!important}
+.mpic img{height:400px!important;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(#000 70%,transparent 100%),linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)!important;mask-image:linear-gradient(#000 70%,transparent 100%),linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
+.mtext p{order:3;font-size:18px!important;margin:0 0 18px!important}
+.mtext p:first-of-type{margin-top:-30px!important;position:relative}
+.mcta{order:4;margin-top:10px!important;display:flex!important;flex-wrap:wrap;gap:14px!important;padding:12px!important;border-radius:28px!important;justify-content:center}
+.mcta .btn{width:100%}
+/* modules: stacked */
+.inside{height:auto!important}
+.hold{position:static!important;height:auto!important;overflow:visible!important}
+.panel{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;background:none!important;display:block!important;padding:54px 0 12px}
+.panel,.panel:nth-child(odd){background:radial-gradient(130% 55% at 50% 0,#FDEEF4 0,rgba(253,238,244,0) 100%)!important}
+.tick,.num,.br,.tabs{display:none!important}
+.panel .ptext>*{translate:none!important;opacity:1!important}
+.panel .part,.panel:not(.cur) .part{transform:none!important;height:auto!important;margin-top:26px}
+.pin{display:block!important;padding:0 20px!important}
+.ptext::before{display:inline-block;font-weight:800;font-size:13px;border:1.5px solid #171314;border-radius:999px;padding:6px 14px;margin-bottom:16px;background:#fff}
+.panel[data-panel="0"] .ptext::before{content:"Модуль 1"}.panel[data-panel="1"] .ptext::before{content:"Модуль 2"}.panel[data-panel="2"] .ptext::before{content:"Модуль 3"}.panel[data-panel="3"] .ptext::before{content:"Модуль 4"}
+.ptext{padding-bottom:0!important}
+.ptext h3{font-size:36px!important;margin:0 0 14px!important}
+.pill{font-size:15px!important;padding:8px 18px!important}
+.ptext p{font-size:18px!important;margin-top:14px!important}
+.part{margin-top:20px!important}
+.panel{padding:44px 0 6px!important}
+.trg,.gg,.cc{display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px!important;padding:4px 20px 16px!important;width:auto!important;position:static!important;translate:none!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trg::-webkit-scrollbar,.gg::-webkit-scrollbar,.cc::-webkit-scrollbar{display:none}
+.trg figure,.trg figure:nth-child(even){flex:0 0 84%!important;width:84%!important;aspect-ratio:1.5/1!important;margin:0!important;rotate:none!important;translate:none!important;scroll-snap-align:start;border-radius:22px!important}
+.gg img{flex:0 0 64%!important;width:64%!important;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:start;border-radius:22px!important}
+.cc{align-items:center!important}.cc .c-live{flex-basis:88%!important;width:88%!important}.cc .c-c1{flex-basis:66%!important;width:66%!important}.cc .c-c2{flex-basis:54%!important;width:54%!important}.cc img,.cc .c-live{flex-shrink:0!important;position:static!important;height:auto!important;object-fit:fill;scroll-snap-align:start;border-radius:20px!important;grid-column:auto!important;box-shadow:0 18px 30px -22px rgba(90,30,55,.5)}
+.fimg{position:relative!important;display:block!important}
+.fimg img{width:100%!important;height:300px!important;object-fit:cover;margin:0!important;border-radius:24px!important;-webkit-mask-image:none!important;mask-image:none!important}
+.p0::after{content:"Листай вправо";display:block;text-align:center;font-size:12px;font-weight:700;color:#b3a7ad}
+/* result */
+.result{padding:80px 16px 70px!important}
+.rtitle h2{font-size:38px!important}.rtitle span{font-size:40px!important}
+.boxes{grid-template-columns:1fr!important;gap:30px!important;margin-top:46px!important}
+.box{padding:50px 22px 24px!important}
+.box li{min-height:72px!important;font-size:18px!important}
+.ins{display:none!important}
+/* reviews */
+.reviews{margin:0 8px!important;padding:64px 12px 0!important;border-radius:30px!important}
+.reviews h2{font-size:36px!important;margin-bottom:30px!important}
+.rrow{grid-template-columns:1fr!important}
+.reviews .r2{max-height:250px!important}
+.rv p,.rv.short p{font-size:16px!important}
+.reviews::after{height:100px!important}
+/* tariffs */
+.price{margin:-70px 8px 0!important;padding:100px 0 90px!important;border-radius:30px 30px 0 0!important}
+.price h2{font-size:34px!important}
+.pword{font-size:36px!important;margin-top:30px!important}
+.psub{font-size:15px!important;padding:0 18px;line-height:1.4}
+.deco{display:none!important}
+.dseal{width:70px!important;top:-32px!important}
+.plans{grid-template-columns:1fr!important;margin:40px 8px 0!important;padding:26px 10px 10px!important;border-radius:30px!important;gap:30px!important}
+.plan{padding:34px 20px 18px!important}
+.plan .art{width:96px!important}
+.plan h3{font-size:26px!important}
+.plan.main{border-width:6px!important}
+/* app + footer */
+.app{grid-template-columns:1fr!important;height:auto!important;padding:50px 22px 0!important;margin:0 8px 8px!important;border-radius:26px!important}
+.app h2{font-size:34px!important}
+.aright{display:block!important;height:auto!important;margin:30px 0 0!important;position:relative}.aright .glow,.aright .mock{display:none!important}
+.pmock{display:block;width:238px;margin:0 auto;padding:9px;border-radius:46px;background:#171314;box-shadow:0 40px 60px -30px rgba(90,30,55,.6),0 0 0 2px #3a3234 inset}
+.pmock .ps{position:relative;border-radius:38px;background:linear-gradient(180deg,#FBDCE8 0,#fff 62%);padding:50px 14px 20px;min-height:440px}
+.pmock .pi{position:absolute;top:12px;left:50%;translate:-50% 0;width:76px;height:22px;border-radius:12px;background:#171314}
+.pmock .pt{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:16px}
+.pmock .pt img{width:68px;height:68px;border-radius:18px;box-shadow:0 14px 20px -10px rgba(120,30,70,.5)}
+.pmock .pt b{font-size:19px;margin-top:8px}.pmock .pt span{font-size:12px;color:#8a7f84}
+.pmock .pr{display:flex;align-items:center;gap:11px;background:#fff;border-radius:16px;padding:11px 12px;margin-top:9px;box-shadow:0 10px 18px -14px rgba(90,30,55,.5)}
+.pmock .pr u{width:34px;height:34px;border-radius:50%;background:#F6A9C6;flex:none}
+.pmock .pr b{display:block;font-size:14px}.pmock .pr span{display:block;font-size:11.5px;color:#8a7f84;margin-top:2px}
+.ft{padding:20px 8px 8px!important}
+.fbox{padding:44px 20px 24px!important;border-radius:30px!important}
+.fcols{display:grid!important;grid-template-columns:1fr!important;gap:26px!important}
+.fbot{flex-direction:column!important;gap:8px!important}
+/* modal */
+.regc{padding:30px 20px 24px!important}
+
+/* footer */
+.fword{translate:none!important;opacity:1!important;margin-bottom:16px}
+/* form */
+.rprog{margin-bottom:22px!important}
+.rnav{margin-top:24px!important;gap:14px}
+.rnext{flex:1;height:56px!important;max-width:none!important}
+.rback{padding:0 6px!important}
+.rfine{margin-top:22px!important}
+.rdone .btn,.rdone a{width:100%!important;box-sizing:border-box;font-size:16px!important;justify-content:center}
+.rdone .rp{margin-bottom:26px!important}
+.rdone .rseal,.rdone img{width:64px!important;height:auto;margin-bottom:6px}
+
+.app{padding-bottom:34px!important}
+
+.fword{transform:none!important}
+
+.trg .tc{display:contents!important;animation:none!important}.trg .tc.b,.trg .dup{display:none!important}
+.trg{height:auto!important;width:auto!important;right:auto!important;top:auto!important;-webkit-mask-image:none!important;mask-image:none!important;gap:12px!important}
+.trg figure,.trg figure:nth-child(even){margin:0!important}
+
+.trg,.gg,.cc{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)!important}
+
+.cc{display:block!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;padding:0!important;margin:0!important}
+.cc .c-live{display:block!important;width:100%!important;flex:none;margin:0 0 14px!important}
+.cs{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px -26px!important;padding:4px 20px 48px;align-items:flex-start;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.cs::-webkit-scrollbar{display:none}
+.cs img{flex:0 0 76%!important;width:76%!important;height:auto!important;scroll-snap-align:start;border-radius:20px!important}
+.cs .c-c2{flex-basis:60%!important;width:60%!important}
+}@media (min-width:561px) and (max-width:900px){.hold .pin,.hold .panel>*{max-width:520px;margin-left:auto!important;margin-right:auto!important}.cc{height:auto!important}}
+</style></head><body>
+<div class="root" id="R"><header class="hd"><a class="brand" href="#top"><strong>АПГРЕЙД</strong><span>by leranachevkina</span></a>
+<nav><a class="nl" href="#method" data-spy="method" aria-label="Метод"><span class="roll" aria-hidden="true"><span class="ch" style="--i: 0"><span class="up">М</span><span class="dn">М</span></span><span class="ch" style="--i: 1"><span class="up">е</span><span class="dn">е</span></span><span class="ch" style="--i: 2"><span class="up">т</span><span class="dn">т</span></span><span class="ch" style="--i: 3"><span class="up">о</span><span class="dn">о</span></span><span class="ch" style="--i: 4"><span class="up">д</span><span class="dn">д</span></span></span><b></b></a><a class="nl" href="#inside" data-spy="inside" aria-label="Что внутри"><span class="roll" aria-hidden="true"><span class="ch" style="--i: 0"><span class="up">Ч</span><span class="dn">Ч</span></span><span class="ch" style="--i: 1"><span class="up">т</span><span class="dn">т</span></span><span class="ch" style="--i: 2"><span class="up">о</span><span class="dn">о</span></span><span class="sp"></span><span class="ch" style="--i: 4"><span class="up">в</span><span class="dn">в</span></span><span class="ch" style="--i: 5"><span class="up">н</span><span class="dn">н</span></span><span class="ch" style="--i: 6"><span class="up">у</span><span class="dn">у</span></span><span class="ch" style="--i: 7"><span class="up">т</span><span class="dn">т</span></span><span class="ch" style="--i: 8"><span class="up">р</span><span class="dn">р</span></span><span class="ch" style="--i: 9"><span class="up">и</span><span class="dn">и</span></span></span><b></b></a><a class="nl" href="#result" data-spy="result" aria-label="Результат"><span class="roll" aria-hidden="true"><span class="ch" style="--i: 0"><span class="up">Р</span><span class="dn">Р</span></span><span class="ch" style="--i: 1"><span class="up">е</span><span class="dn">е</span></span><span class="ch" style="--i: 2"><span class="up">з</span><span class="dn">з</span></span><span class="ch" style="--i: 3"><span class="up">у</span><span class="dn">у</span></span><span class="ch" style="--i: 4"><span class="up">л</span><span class="dn">л</span></span><span class="ch" style="--i: 5"><span class="up">ь</span><span class="dn">ь</span></span><span class="ch" style="--i: 6"><span class="up">т</span><span class="dn">т</span></span><span class="ch" style="--i: 7"><span class="up">а</span><span class="dn">а</span></span><span class="ch" style="--i: 8"><span class="up">т</span><span class="dn">т</span></span></span><b></b></a><a href="#top" aria-label="Наверх" class="mid"><svg width="32" height="32" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#FCDCE9"/><path d="M8 18l7-8 7 8" fill="none" stroke="#171314" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nl" href="#reviews" data-spy="reviews" aria-label="Отзывы"><span class="roll" aria-hidden="true"><span class="ch" style="--i: 0"><span class="up">О</span><span class="dn">О</span></span><span class="ch" style="--i: 1"><span class="up">т</span><span class="dn">т</span></span><span class="ch" style="--i: 2"><span class="up">з</span><span class="dn">з</span></span><span class="ch" style="--i: 3"><span class="up">ы</span><span class="dn">ы</span></span><span class="ch" style="--i: 4"><span class="up">в</span><span class="dn">в</span></span><span class="ch" style="--i: 5"><span class="up">ы</span><span class="dn">ы</span></span></span><b></b></a><a class="nl" href="#price" data-spy="price" aria-label="Тарифы"><span class="roll" aria-hidden="true"><span class="ch" style="--i: 0"><span class="up">Т</span><span class="dn">Т</span></span><span class="ch" style="--i: 1"><span class="up">а</span><span class="dn">а</span></span><span class="ch" style="--i: 2"><span class="up">р</span><span class="dn">р</span></span><span class="ch" style="--i: 3"><span class="up">и</span><span class="dn">и</span></span><span class="ch" style="--i: 4"><span class="up">ф</span><span class="dn">ф</span></span><span class="ch" style="--i: 5"><span class="up">ы</span><span class="dn">ы</span></span></span><b></b></a><a class="nl" href="#app" data-spy="app" aria-label="Приложение"><span class="roll" aria-hidden="true"><span class="ch" style="--i: 0"><span class="up">П</span><span class="dn">П</span></span><span class="ch" style="--i: 1"><span class="up">р</span><span class="dn">р</span></span><span class="ch" style="--i: 2"><span class="up">и</span><span class="dn">и</span></span><span class="ch" style="--i: 3"><span class="up">л</span><span class="dn">л</span></span><span class="ch" style="--i: 4"><span class="up">о</span><span class="dn">о</span></span><span class="ch" style="--i: 5"><span class="up">ж</span><span class="dn">ж</span></span><span class="ch" style="--i: 6"><span class="up">е</span><span class="dn">е</span></span><span class="ch" style="--i: 7"><span class="up">н</span><span class="dn">н</span></span><span class="ch" style="--i: 8"><span class="up">и</span><span class="dn">и</span></span><span class="ch" style="--i: 9"><span class="up">е</span><span class="dn">е</span></span></span><b></b></a></nav>
+<a class="sys" data-press data-reg href="#reg">ХОЧУ В ПОТОК</a></header>
+<section id="top" class="hero">
+<svg class="blob l" viewBox="0 0 420 900" aria-hidden="true"><path d="M20 -40 C 300 130 220 320 40 430 C -120 540 -10 720 90 790" stroke="#EB8DB4" stroke-width="124"/><path d="M20 -40 C 300 130 220 320 40 430 C -120 540 -10 720 90 790" stroke="#F6B9D1" stroke-width="80" transform="translate(-10 -10)"/><path d="M20 -40 C 300 130 220 320 40 430 C -120 540 -10 720 90 790" stroke="#FCE0EC" stroke-width="40" transform="translate(-18 -16)"/><path d="M20 -40 C 300 130 220 320 40 430 C -120 540 -10 720 90 790" stroke="#fff" stroke-width="10" transform="translate(-26 -22)"/></svg><svg class="blob r" viewBox="0 0 420 900" aria-hidden="true"><path d="M410 70 C 180 180 150 370 300 460 C 440 540 390 760 200 800 C 80 820 70 690 180 640" stroke="#EB8DB4" stroke-width="124"/><path d="M410 70 C 180 180 150 370 300 460 C 440 540 390 760 200 800 C 80 820 70 690 180 640" stroke="#F6B9D1" stroke-width="80" transform="translate(-10 -10)"/><path d="M410 70 C 180 180 150 370 300 460 C 440 540 390 760 200 800 C 80 820 70 690 180 640" stroke="#FCE0EC" stroke-width="40" transform="translate(-18 -16)"/><path d="M410 70 C 180 180 150 370 300 460 C 440 540 390 760 200 800 C 80 820 70 690 180 640" stroke="#fff" stroke-width="10" transform="translate(-26 -22)"/></svg>
+<div class="stage"><svg class="giant" viewBox="0 -34 1000 210" role="img" aria-label="АПГРЕЙД"><text x="0" y="168" textLength="1000" lengthAdjust="spacingAndGlyphs">АПГРЕЙД</text></svg>
+<div class="girl"><img class="" src="img/sofa2.webp" alt="Лера улыбается и смотрит вниз"></div></div>
+<div class="under"><h1><span class="w" style="--i: 0">Минус<i aria-hidden="true"></i></span> <span class="w" style="--i: 1">5-7 кг<i aria-hidden="true"></i></span> <span class="w" style="--i: 2">и<i aria-hidden="true"></i></span> <span class="w" style="--i: 3">фигура,<i aria-hidden="true"></i></span> <span class="w" style="--i: 4">в<i aria-hidden="true"></i></span> <span class="w" style="--i: 5">которой<i aria-hidden="true"></i></span> <span class="w" style="--i: 6">хочется<i aria-hidden="true"></i></span> <span class="w" style="--i: 7">носить<i aria-hidden="true"></i></span> <span class="w se" style="--i: 8">обтягивающее<i aria-hidden="true"></i></span></h1>
+<p class="rise">Для девушек, которые хотят избавиться от лишних 5-7 кг в проблемных зонах</p>
+<div class="btns rise"><a class="btn dark big" data-press data-reg href="#reg"><span>Хочу в поток</span></a></div><div class="note rise"><span class="clip"><svg viewBox="0 0 26 64" fill="none" stroke="#a9a1a6" stroke-width="2.2" stroke-linecap="round"><path d="M7 14v34a6 6 0 0 0 12 0V10a9 9 0 0 0-18 0v38a12 12 0 0 0 24 0V18"/></svg></span><img class="ngift" src="img/gift.webp" alt=""><div class="nt"><b>После регистрации ты получишь в подарок гайд «Здоровая тарелка»</b><span>и закрепишь цену потока 7 490 ₽ вместо 9 990 ₽</span><span class="dt">Продажи с 15 апреля, старт потока 22 апреля</span></div></div></div></section>
+<section id="method" class="method">
+<div class="ins i1" data-par><img class="" src="img/kettle.webp" alt=""></div>
+<div class="mpic" data-r><img class="" src="img/street.webp" alt="Девушка в розовом костюме с капюшоном"></div>
+<div class="mtext"><h2 class="hl auto"><span class="w" style="--i: 0">Новая<i aria-hidden="true"></i></span> <span class="w se" style="--i: 1">версия<i aria-hidden="true"></i></span> <span class="w" style="--i: 2">тебя<i aria-hidden="true"></i></span> <span class="w" style="--i: 3">за<i aria-hidden="true"></i></span> <span class="w" style="--i: 4">4<i aria-hidden="true"></i></span> <span class="w" style="--i: 5">недели<i aria-hidden="true"></i></span></h2>
+<p data-r>Уже более 5 лет я помогаю девушкам подтягивать тело и выстраивать питание без жестких диет. <b>За 4 недели мы полностью изменим твои пищевые привычки, наладим тренировки и избавимся от отеков!</b></p>
+<p data-r>Тебе не придется думать, что делать и как. <b>Я все расписала по дням</b> и буду рядом, а от тебя нужно только повторять.</p>
+<div data-r class="mcta"><div class="mprice"><strong>7 490 ₽</strong> <s>9 990 ₽</s><span>регистрация бесплатная, цена закрепится</span></div><a class="btn dark" data-press data-reg href="#reg"><span>Хочу в поток</span></a></div></div></section>
+<section id="inside" class="inside" data-stick><div class="hold"><div class="panel cur" data-panel="0"><div class="tick"><div class="run"><span>глубокие мышцы</span><b>✦</b><span>живот</span><b>✦</b><span>осанка</span><b>✦</b><span>попа</span><b>✦</b><span>спина</span><b>✦</b><span>МФР</span><b>✦</b><span>ролл</span><b>✦</b><span>глубокие мышцы</span><b>✦</b><span>живот</span><b>✦</b><span>осанка</span><b>✦</b><span>попа</span><b>✦</b><span>спина</span><b>✦</b><span>МФР</span><b>✦</b><span>ролл</span><b>✦</b><span>глубокие мышцы</span><b>✦</b><span>живот</span><b>✦</b><span>осанка</span><b>✦</b><span>попа</span><b>✦</b><span>спина</span><b>✦</b><span>МФР</span><b>✦</b><span>ролл</span><b>✦</b><span>глубокие мышцы</span><b>✦</b><span>живот</span><b>✦</b><span>осанка</span><b>✦</b><span>попа</span><b>✦</b><span>спина</span><b>✦</b><span>МФР</span><b>✦</b><span>ролл</span><b>✦</b></div></div>
+<div class="pin"><div class="ptext"><div class="num">4 МОДУЛЯ</div><div class="br">[ один апгрейд ]</div><div class="tabs"><button type="button" class="tab on" data-press data-on="go0">Модуль 1</button><button type="button" class="tab" data-press data-on="go1">Модуль 2</button><button type="button" class="tab" data-press data-on="go2">Модуль 3</button><button type="button" class="tab" data-press data-on="go3">Модуль 4</button></div><h3>Тренировки</h3><span class="pill">12 тренировок</span><p>Живот перестает выпирать к вечеру, спина выпрямляется, попа собирается</p></div><div class="part p0"><div class="trg"><div class="tc a"><figure><img src="img/tr1.webp" alt="Лера на тренировке"></figure><figure><img src="img/tr2.webp" alt="Тренировка на ягодицы"></figure><figure><img src="img/tr3.webp" alt="Тренировка на спину и грудной отдел"></figure><figure><img src="img/tr4.webp" alt="Тренировка с резинкой"></figure><figure class="dup"><img src="img/tr1.webp" alt="Лера на тренировке"></figure><figure class="dup"><img src="img/tr2.webp" alt="Тренировка на ягодицы"></figure><figure class="dup"><img src="img/tr3.webp" alt="Тренировка на спину и грудной отдел"></figure><figure class="dup"><img src="img/tr4.webp" alt="Тренировка с резинкой"></figure></div><div class="tc b"><figure><img src="img/tr3.webp" alt="Тренировка на спину и грудной отдел"></figure><figure><img src="img/tr4.webp" alt="Тренировка с резинкой"></figure><figure><img src="img/tr1.webp" alt="Лера на тренировке"></figure><figure><img src="img/tr2.webp" alt="Тренировка на ягодицы"></figure><figure class="dup"><img src="img/tr3.webp" alt="Тренировка на спину и грудной отдел"></figure><figure class="dup"><img src="img/tr4.webp" alt="Тренировка с резинкой"></figure><figure class="dup"><img src="img/tr1.webp" alt="Лера на тренировке"></figure><figure class="dup"><img src="img/tr2.webp" alt="Тренировка на ягодицы"></figure></div></div></div></div></div><div class="panel" data-panel="1"><div class="tick"><div class="run"><span>тарелка</span><b>✦</b><span>меню</span><b>✦</b><span>список продуктов</span><b>✦</b><span>ПП рецепты</span><b>✦</b><span>сладости</span><b>✦</b><span>без вздутия</span><b>✦</b><span>застолье</span><b>✦</b><span>тарелка</span><b>✦</b><span>меню</span><b>✦</b><span>список продуктов</span><b>✦</b><span>ПП рецепты</span><b>✦</b><span>сладости</span><b>✦</b><span>без вздутия</span><b>✦</b><span>застолье</span><b>✦</b><span>тарелка</span><b>✦</b><span>меню</span><b>✦</b><span>список продуктов</span><b>✦</b><span>ПП рецепты</span><b>✦</b><span>сладости</span><b>✦</b><span>без вздутия</span><b>✦</b><span>застолье</span><b>✦</b><span>тарелка</span><b>✦</b><span>меню</span><b>✦</b><span>список продуктов</span><b>✦</b><span>ПП рецепты</span><b>✦</b><span>сладости</span><b>✦</b><span>без вздутия</span><b>✦</b><span>застолье</span><b>✦</b></div></div>
+<div class="pin"><div class="ptext"><div class="num">4 МОДУЛЯ</div><div class="br">[ один апгрейд ]</div><div class="tabs"><button type="button" class="tab" data-press data-on="go0">Модуль 1</button><button type="button" class="tab on" data-press data-on="go1">Модуль 2</button><button type="button" class="tab" data-press data-on="go2">Модуль 3</button><button type="button" class="tab" data-press data-on="go3">Модуль 4</button></div><h3>Питание</h3><span class="pill">без весов</span><p>Ешь нормально, не срываешься и знаешь, куда вписать вкусное</p></div><div class="part p1"><figure class="fimg f2"><img src="img/tablet.webp" alt="Чат с девочками на планшете"></figure></div></div></div><div class="panel" data-panel="2"><div class="tick"><div class="run"><span>тяга к сладкому</span><b>✦</b><span>срывы</span><b>✦</b><span>кортизол</span><b>✦</b><span>дофамин</span><b>✦</b><span>привычки</span><b>✦</b><span>дисциплина</span><b>✦</b><span>неуверенность</span><b>✦</b><span>тяга к сладкому</span><b>✦</b><span>срывы</span><b>✦</b><span>кортизол</span><b>✦</b><span>дофамин</span><b>✦</b><span>привычки</span><b>✦</b><span>дисциплина</span><b>✦</b><span>неуверенность</span><b>✦</b><span>тяга к сладкому</span><b>✦</b><span>срывы</span><b>✦</b><span>кортизол</span><b>✦</b><span>дофамин</span><b>✦</b><span>привычки</span><b>✦</b><span>дисциплина</span><b>✦</b><span>неуверенность</span><b>✦</b><span>тяга к сладкому</span><b>✦</b><span>срывы</span><b>✦</b><span>кортизол</span><b>✦</b><span>дофамин</span><b>✦</b><span>привычки</span><b>✦</b><span>дисциплина</span><b>✦</b><span>неуверенность</span><b>✦</b></div></div>
+<div class="pin"><div class="ptext"><div class="num">4 МОДУЛЯ</div><div class="br">[ один апгрейд ]</div><div class="tabs"><button type="button" class="tab" data-press data-on="go0">Модуль 1</button><button type="button" class="tab" data-press data-on="go1">Модуль 2</button><button type="button" class="tab on" data-press data-on="go2">Модуль 3</button><button type="button" class="tab" data-press data-on="go3">Модуль 4</button></div><h3>Голова</h3><span class="pill">подкасты и гайды</span><p>Понимаешь, почему заедаешь и бросаешь, и что делать в этот момент</p></div><div class="part p2"><div class="gg"><img src="img/g_plate.webp" alt="Гайд Здоровая тарелка"><img src="img/g_skin.webp" alt="Гайд про упругую кожу"><img src="img/g_snack.webp" alt="Гайд про кусочничество"><img src="img/g_lymph.webp" alt="Гайд Лимфодренаж"></div></div></div></div><div class="panel" data-panel="3"><div class="tick"><div class="run"><span>закрытый чат</span><b>✦</b><span>эфиры</span><b>✦</b><span>разбор рационов</span><b>✦</b><span>обратная связь</span><b>✦</b><span>трекер привычек</span><b>✦</b><span>итоги недели</span><b>✦</b><span>закрытый чат</span><b>✦</b><span>эфиры</span><b>✦</b><span>разбор рационов</span><b>✦</b><span>обратная связь</span><b>✦</b><span>трекер привычек</span><b>✦</b><span>итоги недели</span><b>✦</b><span>закрытый чат</span><b>✦</b><span>эфиры</span><b>✦</b><span>разбор рационов</span><b>✦</b><span>обратная связь</span><b>✦</b><span>трекер привычек</span><b>✦</b><span>итоги недели</span><b>✦</b><span>закрытый чат</span><b>✦</b><span>эфиры</span><b>✦</b><span>разбор рационов</span><b>✦</b><span>обратная связь</span><b>✦</b><span>трекер привычек</span><b>✦</b><span>итоги недели</span><b>✦</b></div></div>
+<div class="pin"><div class="ptext"><div class="num">4 МОДУЛЯ</div><div class="br">[ один апгрейд ]</div><div class="tabs"><button type="button" class="tab" data-press data-on="go0">Модуль 1</button><button type="button" class="tab" data-press data-on="go1">Модуль 2</button><button type="button" class="tab" data-press data-on="go2">Модуль 3</button><button type="button" class="tab on" data-press data-on="go3">Модуль 4</button></div><h3>Поддержка и эфиры</h3><span class="pill">все 4 недели</span><p>Я на связи и разбираю твои тренировки и еду, ты не остаешься с вопросами одна</p></div><div class="part p3"><div class="cc"><img class="c-live" src="img/live3.webp" alt="Запись эфира с Лерой"><div class="cs"><img class="c-c1" src="img/chat1.webp" alt="Закрытый чат"><img class="c-c2" src="img/chat2.webp" alt="Обратная связь от Леры в чате"></div></div></div></div></div></div></section>
+<section id="result" class="result"><div class="ins i2" data-par><img class="" src="img/weights.webp" alt=""></div><div class="ins i3" data-par><img class="" src="img/stanley.webp" alt=""></div>
+<div class="rtitle" data-r><h2>ЧТО ИЗМЕНИТСЯ</h2><span>за 4 недели</span></div>
+<div class="boxes"><div class="box" data-r><em>до</em><h3>сама по себе</h3><ul><li><span>✕</span>постоянно начинаешь заново</li><li><span>✕</span>не понимаешь, как наладить питание и тренировки</li><li><span>✕</span>не нравится, что видишь в зеркале</li></ul></div>
+<div class="box after" data-r><em>после</em><h3>в апгрейде</h3><ul><li><span>✓</span>идешь по готовому плану и не бросаешь</li><li><span>✓</span>точно знаешь, что есть и как тренироваться</li><li><span>✓</span>нравится, что видишь в зеркале</li></ul></div></div>
+<div class="center rbtn" data-r><a class="btn dark big" data-press data-reg href="#reg"><span>Хочу в поток</span></a></div></section>
+<section id="reviews" class="reviews"><h2 class="hl center"><span class="w" style="--i: 0">Отзывы<i aria-hidden="true"></i></span> <span class="w se" style="--i: 1">девочек<i aria-hidden="true"></i></span></h2>
+<div class="rrow r3"><article class="rv " data-r><div class="who"><img class="ava" src="img/ava2.webp" alt="Алена"><b>Алена</b><span class="src">1 поток</span></div><p class=cl>Спасибо, Лера, за похвалу моим тарелкам, я очень стараюсь и мне такой принцип питания по душе 🧡 <mark>Я и сытая, и при этом нет тяжести, и на сладкое не тянет</mark> (хотя я к сладкому спокойно отношусь, но иногда хотелось что-нибудь закинуть в рот). Короче я полна сил, энергии и готова сворачивать горы 😊 И это все твоя заслуга, твои знания, которые ты нам даешь 🧡</p><button type=button class=more>Еще</button></article>
+<article class="rv " data-r><div class="who"><img class="ava" src="img/ava3.webp" alt="Марина"><b>Марина</b><span class="src">1 поток</span></div><p class=cl>И если можно, оставлю тут свой отзыв о первой неделе. На созвоне была, но не высказывалась. Мне нравится такой формат работы «в команде», смотришь на тарелочки других и <mark>это не дает сорваться и скушать сильно лишнего</mark>. За неделю получилось привить себе понимание, что нужно собрать полезную тарелку, что ты это делаешь для себя. Главное не потерять мотивацию! Лера, спасибо тебе за обратную связь и четкий план, что делать! И за рецепты, они супер!!! Просто я пока не успела внедрить себе, семья привыкла кушать иначе, но нужно и их переучить 😊</p><button type=button class=more>Еще</button></article>
+<article class="rv short" data-r><div class="who"><img class="ava" src="img/ava1.webp" alt="Аня"><b>Аня</b><span class="src">1 поток</span></div><p>Лерочка спасибо и тебе за твою работу, <mark>с тобой очень круто работать</mark> 🥹🫶</p></article></div>
+<div class="rrow r2"><article class="rv shot" data-r><img src="img/ba.webp" alt="Переписка с фото до и через 18 дней"></article>
+<article class="rv shot" data-r><img src="img/dasha.webp" alt="Сообщения Даши"></article></div><button type="button" class="rall">Смотреть все отзывы</button></section>
+<section id="price" class="price"><div class="dc dseal"><img class="" src="img/seal.webp" alt=""></div><div class="deco d1" data-par><img class="" src="img/kettle.webp" alt=""></div><div class="deco d2" data-par><img class="" src="img/stanley.webp" alt=""></div>
+<h2 class="hl center"><span class="w" style="--i: 0">Выбери<i aria-hidden="true"></i></span> <span class="w se" style="--i: 1">свой<i aria-hidden="true"></i></span> <span class="w" style="--i: 2">тариф<i aria-hidden="true"></i></span></h2>
+<div class="pword" data-r>Второй поток</div>
+<p class="psub center" data-r><i></i> <b>Идет предзапись.</b> Продажи с 15 апреля, старт потока 22 апреля. Сейчас платить не нужно, закрепляешь место и цену</p>
+
+<div class="plans">
+<article class="plan base" data-r><img class="art" src="img/mat.webp" alt=""><div class="ptop"><h3>База</h3><span class="badge">Своим темпом</span></div><p class="for">Занимаешься сама по готовой системе</p>
+<div class="cost"><span data-cur="rub">6 000 ₽</span><span data-cur="byn">≈ 220 BYN</span></div><p class="sub">все материалы остаются у тебя</p><ul><li class=""><span>✓</span>12 тренировок дома по видео</li><li class=""><span>✓</span>Тренировки на живот и раскатка на ролле</li><li class=""><span>✓</span>Гайд «Здоровая тарелка»</li><li class=""><span>✓</span>ПП рецепты дома</li><li class=""><span>✓</span>Все подкасты</li><li class=""><span>✓</span>Трекер привычек</li><li class=""><span>✓</span>И еще несколько гайдов</li></ul><div class="xgap"></div>
+<div class="pbtns"><a class="pbtn" data-press data-reg data-t="base" href="#reg">Хочу в поток</a></div><p class="snote">Старт своими силами</p></article>
+<article class="plan main" data-r><div class="stab">Дешевле на 2 500 ₽ по предзаписи<img class="sbow" src="img/bow.webp" alt=""></div><img class="art" src="img/weights.webp" alt=""><div class="ptop"><h3>Поток</h3><span class="badge">Советуем</span></div><p class="for">Идешь до конца вместе со мной и девочками</p>
+<div class="cost"><span data-cur="rub">7 490 ₽</span><span data-cur="byn">≈ 275 BYN</span><s data-cur="rub">9 990</s><s data-cur="byn">365</s></div><p class="sub">после предзаписи будет 9 990 ₽</p><ul><li class="all"><span>✓</span>Все из Базы</li><li class=""><span>✓</span>Закрытый чат на 4 недели</li><li class=""><span>✓</span>Эфир раз в неделю</li><li class=""><span>✓</span>Обратная связь от меня по тренировкам и еде</li><li class=""><span>✓</span>Разбор вопросов и рационов</li><li class=""><span>✓</span>Расписание по дням</li><li class="x"><span>✓</span>Фиксируем точку А и точку Б</li><li class="x"><span>✓</span>Итоги каждой недели</li></ul><button type="button" class="xbtn" data-on="expand">Еще 2 внутри</button>
+<div class="pbtns"><a class="pbtn" data-press data-reg data-t="main" href="#reg">Хочу в поток</a></div><p class="snote">Цена закрепляется за тобой</p></article>
+<article class="plan vip" data-r><div class="stab">Выгода 5 500 ₽<img class="sbow" src="img/bow.webp" alt=""></div><img class="art" src="img/kettle.webp" alt=""><div class="ptop"><h3>С Лерой</h3><span class="badge">8 недель</span></div><p class="for">Поток и еще месяц моего личного ведения</p>
+<div class="cost"><span data-cur="rub">19 990 ₽</span><span data-cur="byn">≈ 730 BYN</span><s data-cur="rub">25 490</s><s data-cur="byn">930</s></div><p class="sub">по отдельности вышло бы 25 490 ₽</p><ul><li class="all"><span>✓</span>Все из Потока</li><li class=""><span>✓</span>Еще месяц личного ведения после потока</li><li class=""><span>✓</span>Тренировки под тебя</li><li class=""><span>✓</span>Питание под тебя</li><li class=""><span>✓</span>Личные ответы от меня</li><li class=""><span>✓</span>8 недель вместо 4</li><li class="x"><span>✓</span>План, как держать результат дальше</li></ul><button type="button" class="xbtn" data-on="expand">Еще 1 внутри</button>
+<div class="pbtns"><a class="pbtn" data-press data-reg data-t="vip" href="#reg">Хочу в поток</a></div><p class="snote">Максимум моего внимания</p></article>
+</div><p class="fine center">Результат зависит от стартового веса и того, как выполняешь программу</p></section>
+<section id="app" class="app"><div class="atext"><img class="aicon" src="img/logo.webp" alt="Значок приложения Апгрейд" data-r><h2 class="hl"><span class="w" style="--i: 0">Апгрейд<i aria-hidden="true"></i></span> <span class="w" style="--i: 1">в<i aria-hidden="true"></i></span> <span class="w se" style="--i: 2">твоем<i aria-hidden="true"></i></span> <span class="w" style="--i: 3">телефоне<i aria-hidden="true"></i></span></h2><p data-r>Тренировки, тарелка и привычки в одном месте, чтобы не искать по чату</p><div class="soon" data-r>Приложение появится в следующем потоке</div><div data-r class="btns"><a class="btn dark big" data-press data-reg href="#reg"><span>Хочу в поток</span></a></div></div>
+<div class="aright"><div class="glow"></div><img class="mock" data-phone src="img/mock.webp" alt="Апгрейд на экране телефона"><div class="pmock" aria-hidden="true"><div class="ps"><i class="pi"></i><div class="pt"><img src="img/logo.webp" alt=""><b>Апгрейд</b><span>Второй поток</span></div><div class="pr"><u></u><div><b>Тренировки</b><span>12 видео по дням</span></div></div><div class="pr"><u></u><div><b>Тарелка</b><span>меню и ПП рецепты</span></div></div><div class="pr"><u></u><div><b>Привычки</b><span>трекер на 4 недели</span></div></div></div></div></div></section>
+<footer class="ft"><div class="fbox" data-sheet><div class="fwrap"><svg class="fword" data-rise viewBox="0 0 1000 214" role="img" aria-label="АПГРЕЙД"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E993B6"/><stop offset="1" stop-color="#FCE6EF"/></linearGradient></defs><text x="16" y="172" textLength="968" lengthAdjust="spacingAndGlyphs" fill="url(#fg)">АПГРЕЙД</text></svg></div>
+<div class="fcols"><div><a class="brand" href="#top"><strong>АПГРЕЙД</strong><span>by leranachevkina</span></a><p>Тренировки и питание, чтобы тело стало подтянутым и осталось таким.</p></div>
+<div><h4>Поток</h4><a href="#method">Метод</a><a href="#inside">Что внутри</a><a href="#price">Тарифы</a></div>
+<div><h4>Связь</h4><a href="https://t.me/leranach" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/leranachevkina_bot" target="_blank" rel="noopener">Бот потока</a></div>
+<div><h4>Документы</h4><a href="https://leranachevkina.online/privacy.html" target="_blank" rel="noopener">Политика данных</a><a href="https://leranachevkina.online/consent.html" target="_blank" rel="noopener">Согласие на обработку</a><a href="https://leranachevkina.online/ads.html" target="_blank" rel="noopener">Согласие на рассылку</a><a href="https://leranachevkina.online/offer.html" target="_blank" rel="noopener">Оферта</a></div></div>
+<div class="fbot"><span>ИП Начевкина Валерия Витальевна, УНП 791417634</span><span>© 2026 Leranachevkina</span></div></div></footer>
+<div class="reg" id="reg" role="dialog" aria-modal="true" aria-label="Регистрация на поток"><div class="regc"><button class="rx" type="button" data-rclose aria-label="Закрыть">&times;</button>
+<div class="rhead"><span class="rnum">Вопрос 1 из 4</span><span class="rleft">осталось 3</span></div><div class="rbar"><i></i></div>
+<div class="rs on" data-s="0"><h3>Как тебя зовут?</h3><label>Имя<input name="name" autocomplete="given-name" placeholder="Например, Аня"></label></div>
+<div class="rs" data-s="1"><h3>Куда тебе написать?</h3><p class="sub2">Бот узнает тебя по нику и пришлет подарок</p><label>Ник в Telegram или Instagram<input name="contact" autocomplete="off" placeholder="@nickname"></label></div>
+<div class="rs" data-s="2"><h3>Какая у тебя цель?</h3><p class="sub2">Можно выбрать несколько</p><div class="chips m" data-f="goals"><button type="button" data-v="Похудеть">Похудеть</button><button type="button" data-v="Убрать живот и отеки">Убрать живот и отеки</button><button type="button" data-v="Подтянуть ягодицы">Подтянуть ягодицы</button><button type="button" data-v="Наладить питание без срывов">Наладить питание без срывов</button><button type="button" data-v="Вернуться к тренировкам">Вернуться к тренировкам</button></div></div>
+<div class="rs" data-s="3"><h3>Что сейчас мешает больше всего?</h3><p class="sub2">Так я пойму, с чего начать именно тебе</p><div class="chips m" data-f="blocks"><button type="button" data-v="Срываюсь на сладкое">Срываюсь на сладкое</button><button type="button" data-v="Нет времени и сил">Нет времени и сил</button><button type="button" data-v="Не хватает мотивации">Не хватает мотивации</button><button type="button" data-v="Не понимаю, что есть">Не понимаю, что есть</button><button type="button" data-v="Отеки и вздутие">Отеки и вздутие</button><button type="button" data-v="Не верю, что получится">Не верю, что получится</button></div></div>
+<div class="rs rdone" data-s="4"><img class="seal" src="img/seal.webp" alt=""><h3>Ты в списке, <span class="rname"></span></h3><p class="rp">Последний шаг, нажми «Старт» в моем боте и забери гайд «Здоровая тарелка» в подарок. Продажи с 15 апреля, поток стартует 22 апреля</p><a class="btn dark big rbot" data-press href="#" target="_blank" rel="noopener"><span>Забрать гайд в Telegram</span></a></div>
+<div class="rnav"><button type="button" class="rback">Назад</button><a class="btn dark rnext off" data-press href="#"><span>Далее</span></a></div>
+<p class="rfine">Нажимая кнопку, ты соглашаешься на обработку данных и получение рассылки</p></div></div></div><script>class DCLogic{}
+class Component extends DCLogic {
+  renderVals() {
+    const go = (k) => () => this.go(k);
+    return { rootRef: (el) => { if (el) { this.el = el; this.start(); if (!this._pre) { this._pre = 1; this.pre(el); } } }, go0: go(0), go1: go(1), go2: go(2), go3: go(3),
+      expand: (e) => this.expand(e), rub: () => this.cur('rub'), byn: () => this.cur('byn') };
+  }
+  pre(el) {
+    const p = el.querySelector('.pre'); if (!p) return;
+    const t0 = performance.now();
+    const imgs = [].slice.call(el.querySelectorAll('.girl img, .mpic img'));
+    const work = Promise.all([document.fonts && document.fonts.ready].concat(imgs.map((i) => (i.decode ? i.decode().catch(() => 0) : 0))));
+    const cap = new Promise((r) => setTimeout(r, 2500));
+    Promise.race([work, cap]).then(() => setTimeout(() => { p.classList.add('gone'); setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 900); }, Math.max(0, 800 - (performance.now() - t0))));
+  }
+  componentDidMount() { this.start(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.timer); window.removeEventListener('wheel', this.onWheel); this.on = false; }
+  expand(e) {
+    const p = e.currentTarget.closest('.plan');
+    const open = p.classList.toggle('open');
+    const n = p.querySelectorAll('li.x').length;
+    e.currentTarget.textContent = open ? 'Свернуть ↑' : 'Еще ' + n + ' внутри ↓';
+  }
+  cur(c) {
+    const s = this.el.querySelector('#price');
+    s.classList.toggle('byn', c === 'byn');
+    s.querySelectorAll('.switch button').forEach((b) => b.classList.toggle('on', b.dataset.c === c));
+  }
+  geom() {
+    const s = this.el.querySelector('[data-stick]');
+    const hold = s.querySelector('.hold');
+    const top = s.getBoundingClientRect().top + window.scrollY - 84;
+    return { top, step: (s.offsetHeight - hold.offsetHeight) / 3 };
+  }
+  jump(top) { window.scrollTo({ top, behavior: 'instant' }); }
+  go(k) {
+    const g = this.geom();
+    const target = g.top + g.step * k;
+    this.forced = k;
+    this.forcedY = window.scrollY;
+    this.jump(target);
+    setTimeout(() => { if (Math.abs(window.scrollY - target) < 6) this.forced = null; }, 80);
+  }
+  wheel() {
+    let lastT = 0, lastAbs = 0, stepT = 0;
+    this.onWheel = (e) => {
+      if (this.regOpen) return;
+      if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const d = e.deltaY * (e.deltaMode === 1 ? 32 : 1);
+      const abs = Math.abs(d), now = performance.now();
+      const fresh = now - lastT > 160 || (now - stepT > 450 && abs > lastAbs * 1.6 && abs > 24) || (now - stepT > 700 && abs >= 60);
+      lastT = now; lastAbs = abs;
+      const g = this.geom(), end = g.top + g.step * 3, y = window.scrollY;
+      if (y >= g.top - 2 && y <= end + 2) {
+        const next = Math.round((y - g.top) / g.step) + Math.sign(d);
+        if (!fresh || now - stepT < 380) { e.preventDefault(); return; }
+        if (next < 0 || next > 3) return;
+        e.preventDefault();
+        stepT = now;
+        this.jump(g.top + g.step * next);
+      } else if ((y < g.top && d > 0 && y + d >= g.top) || (y > end && d < 0 && y + d <= end)) {
+        e.preventDefault();
+        stepT = now;
+        this.jump(y < g.top ? g.top : end);
+      }
+    };
+    window.addEventListener('wheel', this.onWheel, { passive: false });
+  }
+  press() {
+    const el = this.el;
+    let cur = null;
+    const reset = (n) => { n.classList.remove('hov'); n.style.removeProperty('--rx'); n.style.removeProperty('--ry'); n.style.removeProperty('--s'); };
+    el.addEventListener('pointermove', (e) => {
+      const n = e.target.closest ? e.target.closest('[data-press]') : null;
+      if (cur && cur !== n) reset(cur);
+      cur = n;
+      if (!n || e.pointerType === 'touch') return;
+      const r = n.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      const y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      const tilt = Math.min(16, 2200 / r.width);
+      n.classList.add('hov');
+      n.style.setProperty('--ry', (x * tilt).toFixed(2) + 'deg');
+      n.style.setProperty('--rx', (-y * 13).toFixed(2) + 'deg');
+      n.style.setProperty('--s', '0.975');
+      n.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      n.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    el.addEventListener('pointerleave', () => { if (cur) reset(cur); cur = null; });
+  }
+  reg() {
+    const el = this.el, m = el.querySelector('#reg');
+    if (!m) return;
+    const SUPA = 'https://rasxfuhxmqiygywscddd.supabase.co', KEY = 'sb_publishable_qUSExGJQRkrJBmD0sEbCqA_mMqjrH9Z', BOT = 'leranachevkina_bot';
+    const st = { n: 0, tariff: '', token: '' };
+    const steps = [...m.querySelectorAll('.rs')], bar = m.querySelector('.rbar i');
+    const num = m.querySelector('.rnum'), left = m.querySelector('.rleft'), head = m.querySelector('.rhead'), track = m.querySelector('.rbar');
+    const next = m.querySelector('.rnext'), back = m.querySelector('.rback'), nav = m.querySelector('.rnav');
+    const nm = m.querySelector('[name=name]'), ct = m.querySelector('[name=contact]');
+    const sel = (g) => [...m.querySelectorAll('[data-f=' + g + '] button.on')].map((b) => b.dataset.v);
+    const ok = () => st.n === 0 ? nm.value.trim().length > 0 : st.n === 1 ? ct.value.trim().length > 1 : st.n === 2 ? sel('goals').length > 0 : true;
+    const show = (n) => {
+      st.n = n;
+      steps.forEach((s, i) => s.classList.toggle('on', i === n));
+      const done = n === 4;
+      head.style.display = track.style.display = nav.style.display = done ? 'none' : '';
+      if (!done) {
+        num.textContent = 'Вопрос ' + (n + 1) + ' из 4';
+        left.textContent = n === 3 ? 'последний вопрос' : 'осталось ' + (3 - n);
+        bar.style.width = ((n + 1) / 4 * 100) + '%';
+        back.style.visibility = n > 0 ? 'visible' : 'hidden';
+        next.querySelector('span').textContent = n === 3 ? 'Хочу в поток' : 'Далее';
+        next.classList.toggle('off', !ok());
+      } else m.querySelector('.rname').textContent = nm.value.trim();
+      const inp = steps[n].querySelector('input'); if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 80);
+    };
+    const open = (t) => { st.tariff = t || ''; show(0); m.classList.add('on'); this.regOpen = true; };
+    const close = () => { m.classList.remove('on'); this.regOpen = false; };
+    const submit = () => {
+      const q = new URLSearchParams(location.search);
+      st.token = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/-/g, '').slice(0, 20);
+      const row = { token: st.token, name: nm.value.trim(), contact: ct.value.trim(), goal: sel('goals').join(', '), obstacle: sel('blocks').join(', '), tariff: st.tariff,
+        utm_source: q.get('utm_source'), utm_medium: q.get('utm_medium'), utm_campaign: q.get('utm_campaign'), utm_content: q.get('utm_content'), utm_term: q.get('utm_term') };
+      const post = fetch(SUPA + '/rest/v1/upgrade_signups', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(() => {});
+      const wait = new Promise((r) => setTimeout(r, 3500));
+      Promise.race([post, wait]).then(() => { m.querySelector('.rbot').href = 'https://t.me/' + BOT + '?start=' + st.token; show(4); });
+    };
+    const go = () => { if (!ok()) return; if (st.n < 3) show(st.n + 1); else submit(); };
+    el.addEventListener('click', (e) => {
+      const mo = e.target.closest('.more');
+      if (mo) { const c = mo.closest('.rv'); c.classList.toggle('open'); mo.textContent = c.classList.contains('open') ? 'Свернуть' : 'Еще'; return; }
+      const ra = e.target.closest('.rall'); if (ra) { const rs = ra.closest('.reviews'); rs.classList.toggle('all'); ra.textContent = rs.classList.contains('all') ? 'Свернуть' : 'Смотреть все отзывы'; return; }
+      const a = e.target.closest('[data-reg]');
+      if (a) { e.preventDefault(); open(a.dataset.t || ''); return; }
+      if (e.target.closest('[data-rclose]') || e.target === m) { close(); return; }
+      const c = e.target.closest('.chips button');
+      if (c && m.contains(c)) { c.classList.toggle('on'); next.classList.toggle('off', !ok()); return; }
+      if (e.target.closest('.rnext')) { e.preventDefault(); go(); return; }
+      if (e.target.closest('.rback')) show(Math.max(0, st.n - 1));
+    });
+    m.addEventListener('input', () => next.classList.toggle('off', !ok()));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); if (e.key === 'Enter' && m.classList.contains('on') && st.n < 2) go(); });
+  }
+
+  start() {
+    if (this.on || !this.el) return;
+    this.on = true;
+    const el = this.el;
+    el.classList.add('js');
+    this.press();
+    this.reg();
+    this.wheel();
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    const loop = () => {
+      const vh = window.innerHeight;
+      el.querySelector('.hd').classList.toggle('sc', window.scrollY > 24);
+      el.querySelectorAll('[data-r]:not(.in), .hl:not(.in)').forEach((n) => { if (n.getBoundingClientRect().top < vh * 0.92) n.classList.add('in'); });
+      const s = el.querySelector('[data-stick]');
+      const g = this.geom();
+      if (this.forced != null && Math.abs(window.scrollY - this.forcedY) > 40) this.forced = null;
+      const k = this.forced != null ? this.forced : Math.round(Math.min(3, Math.max(0, (window.scrollY - g.top) / g.step)));
+      s.querySelectorAll('[data-panel]').forEach((n, i) => { n.classList.toggle('cur', i === k); n.classList.toggle('past', i < k); });
+      let act = '';
+      el.querySelectorAll('section').forEach((n) => { if (n.getBoundingClientRect().top < vh * 0.45) act = n.id; });
+      el.querySelectorAll('[data-spy]').forEach((n) => n.classList.toggle('act', n.dataset.spy === act));
+      el.querySelectorAll('[data-par]').forEach((n) => {
+        const b = n.parentElement.getBoundingClientRect();
+        if (b.bottom > 0 && b.top < vh) n.style.translate = '0 ' + Math.round(b.top * 0.1) + 'px';
+      });
+      const sheet = el.querySelector('[data-sheet]');
+      const fr = sheet.parentElement.getBoundingClientRect();
+      const q = clamp((vh - fr.top) / Math.min(fr.height, vh * 0.92));
+      sheet.style.transform = 'translateY(' + Math.round((1 - q) * 280) + 'px)';
+      el.querySelector('[data-rise]').style.transform = 'translateY(' + Math.round((1 - q) * 110) + 'px)';
+      const ph = el.querySelector('[data-phone]');
+      const ar = ph.parentElement.getBoundingClientRect();
+      const a = clamp((vh - ar.top) / (vh * 0.95));
+      ph.style.translate = Math.round((1 - a) * 90) + 'px ' + Math.round((1 - a) * 120) + 'px';
+      this.raf = requestAnimationFrame(loop);
+    };
+    loop();
+    let t = 0;
+    this.timer = setInterval(() => {
+      t += 1;
+      el.querySelectorAll('h1, h2.auto').forEach((h) => {
+        const w = [...h.querySelectorAll('.w')].filter((n) => n.textContent.length > 3);
+        w.forEach((n, i) => n.classList.toggle('on', i === t % w.length));
+      });
+    }, 3600);
+  }
 }
-
-/* ---------- ПК ---------- */
-
-body{margin:0;background:#F7F2ED;-webkit-tap-highlight-color:transparent}
-*{box-sizing:border-box}
-a{color:#2A211F}a:hover{color:#B5737A}
-html{scroll-behavior:smooth}
-.u{font-family:'Unbounded',sans-serif}
-.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
-@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes rv{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
-.lera{animation:rise 1.2s .2s cubic-bezier(.2,.7,.2,1) both}
-.hcopy > *{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both}
-.hcopy > *:nth-child(2){animation-delay:.1s}.hcopy > *:nth-child(3){animation-delay:.2s}.hcopy > *:nth-child(4){animation-delay:.3s}.hcopy > *:nth-child(5){animation-delay:.4s}
-.track{animation:run 90s linear infinite;will-change:transform}
-@keyframes run3{from{transform:translateX(0)}to{transform:translateX(-33.3333%)}}
-.track{animation-name:run3}
-.marq:hover .track{animation-play-state:paused}
-.qa summary{list-style:none}.qa summary::-webkit-details-marker{display:none}
-.qa .pl{transition:transform .25s ease}.qa[open] .pl{transform:rotate(45deg)}
-.card{transition:transform .35s ease,box-shadow .35s ease;box-shadow:0 1px 2px rgba(42,33,31,.04),0 22px 48px -26px rgba(120,70,70,.32)}
-.card:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(42,33,31,.05),0 36px 70px -34px rgba(120,70,70,.5)}
-.gc{box-shadow:0 1px 2px rgba(42,33,31,.05),0 18px 40px -24px rgba(120,70,70,.35)}
-.marq{padding:10px 0 40px}
-@media (max-width:1279px){.hero-h1{font-size:92px!important}.lera{height:600px!important;right:24px!important}.hcopy{padding-left:48px!important;max-width:620px!important}.big24{font-size:150px!important}}
-@supports (animation-timeline: view()){
-.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 5% cover 25%}
-}
-
-
-/* ---------- расписание · стопка ---------- */
-.sch-stack{display:flex;flex-direction:column;gap:28px}
-.wk{position:-webkit-sticky;position:sticky;background:#FFFFFF;border-radius:30px;box-shadow:0 -12px 30px -20px rgba(42,33,31,.45)}
-.wk ol{margin:0;padding:0;list-style:none}
-.srow{position:relative;display:grid;grid-template-columns:46px 22px minmax(0,1fr);column-gap:10px;padding-bottom:16px}
-.srow:not(.last)::before{content:"";position:absolute;left:66px;top:22px;bottom:-4px;width:2px;background:#2A211F}
-.srow.last{padding-bottom:0}
-.sday{font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;line-height:1.4}
-.sday span{margin-left:4px;font-family:'Manrope',sans-serif;font-weight:700;font-size:12px;color:#7A6662}
-.sdot{width:14px;height:14px;border-radius:50%;margin:4px 0 0 4px;position:relative;z-index:1;box-sizing:border-box}
-.sti{margin:0;font-size:15.5px;line-height:1.3;font-weight:700}
-.ssub{margin:3px 0 0;font-size:13px;line-height:1.4;font-weight:600;color:#A0606A}
-.wk-dates{height:32px;padding:0 12px;border-radius:99px;background:#F7EDEB;font-size:13px;font-weight:700;color:#7A6662;display:inline-flex;align-items:center;white-space:nowrap}
-.v-d .wk{border-radius:40px;padding:44px 56px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start}
-.v-d .srow{grid-template-columns:76px 28px minmax(0,1fr);column-gap:16px;padding-bottom:22px}
-.v-d .srow:not(.last)::before{left:105px;top:28px;bottom:-2px;width:2.5px}
-.v-d .srow.last{padding-bottom:0}
-.v-d .sday{font-size:20px;line-height:1.35}
-.v-d .sday span{font-size:15px;margin-left:6px}
-.v-d .sdot{width:18px;height:18px;margin:6px 0 0 5px}
-.v-d .sti{font-size:21px;line-height:1.3}
-.v-d .ssub{font-size:16px;margin-top:4px}
-.v-d .wk-dates{height:40px;padding:0 18px;font-size:15px}
-
-/* ---------- переключение ---------- */
-body{margin:0;background:#EDE6E0}
-.v-d{display:none}
-@media (min-width:640px) and (max-width:1023px){.v-m main{max-width:620px!important;margin-top:24px!important;border-radius:36px 36px 0 0}.v-m section:first-child{height:900px!important}}
-@media (min-width:1024px){.v-m{display:none}.v-d{display:block}body{background:#F7F2ED}}
-</style>
-</head>
-<body>
-<div class="v-m">
-<div style="background: #EDE6E0; color: #2A211F; font-family: 'Manrope', sans-serif; min-height: 100%">
-<main style="max-width: 440px; margin: 0 auto; background: #F7F2ED; overflow: hidden; overflow: clip">
-
-  <!-- ========== 1 · ПЕРВЫЙ ЭКРАН ========== -->
-  <section style="position: relative; height: 800px; overflow: hidden">
-    <img class="bg" src="images/stretch.webp" alt="Лера Начевкина на тренировке дома" style="-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 62%, transparent 82%); mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 62%, transparent 82%); position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 30%; display: block">
-    <div style="position: absolute; inset: -2px; background: linear-gradient(to bottom, #F7F2ED 0%, rgba(247,242,237,0.55) 16%, rgba(247,242,237,0) 32%, rgba(247,242,237,0) 52%, rgba(247,242,237,0.88) 70%, #F7F2ED 80%)"></div>
-
-    <nav style="position: relative; z-index: 3; margin: 14px 14px 0; height: 52px; padding: 0 6px 0 16px; border-radius: 18px; background: rgba(255,255,255,0.72); display: flex; align-items: center; justify-content: space-between">
-      <span class="u" style="font-weight: 700; font-size: 13.5px">Leranachevkina<span style="color: #D9798A">.</span></span>
-      <details class="menu" style="position: static">
-        <summary aria-label="Меню" style="cursor: pointer; width: 42px; height: 40px; border-radius: 13px; background: #2A211F; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
-          <span class="b1" style="width: 16px; height: 2px; border-radius: 2px; background: #F7F2ED; display: block"></span>
-          <span class="b2" style="width: 16px; height: 2px; border-radius: 2px; background: #F7F2ED; display: block"></span>
-          <span class="b3" style="width: 16px; height: 2px; border-radius: 2px; background: #F7F2ED; display: block"></span>
-        </summary>
-        <div class="drawer" style="position: absolute; left: 0; right: 0; top: 62px; z-index: 20; background: #FFFFFF; border-radius: 24px; padding: 10px; box-shadow: 0 24px 50px -24px rgba(42,33,31,0.45); display: flex; flex-direction: column">
-          <a href="#program" style="padding: 16px 14px; font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 1px solid rgba(42,33,31,0.08)">Что внутри потока</a>
-          <a href="#schedule" style="padding: 16px 14px; font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 1px solid rgba(42,33,31,0.08)">Расписание</a>
-          <a href="#guides" style="padding: 16px 14px; font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 1px solid rgba(42,33,31,0.08)">Гайды и подкасты</a>
-          <a href="#faq" style="padding: 16px 14px; font-weight: 700; font-size: 16px; text-decoration: none">Вопросы</a>
-          <a href="https://t.me/leranachevkina_bot" target="_blank" rel="noopener" style="margin-top: 6px; height: 52px; border-radius: 16px; background: #2A211F; color: #F7F2ED; font-weight: 800; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">Присоединиться</a>
-        </div>
-      </details>
-    </nav>
-
-    <div class="word" style="position: relative; z-index: 2; margin-top: 14px; text-align: center; filter: drop-shadow(0 10px 24px rgba(201,103,122,0.35))"><span style="display: inline-block; padding: 0 10px 8px; font-family: 'Unbounded', sans-serif; font-style: normal; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; text-transform: uppercase; background: linear-gradient(180deg, #EFA7B2 0%, #D9798A 55%, #C25E73 100%); -webkit-background-clip: text; background-clip: text; color: transparent">Апгрейд</span></div>
-
-    <div style="position: absolute; z-index: 2; left: 0; right: 0; bottom: 34px; padding: 0 20px; display: flex; flex-direction: column; gap: 14px; text-align: center; align-items: center">
-      <h1 class="u" style="margin: 0; font-weight: 700; font-size: 25px; line-height: 1.15; letter-spacing: -0.02em; text-transform: uppercase">Новая версия тебя<br><span style="color: #D9798A">за 4 недели</span></h1>
-      <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #5E4D49; max-width: 330px">Тренировки дома, питание без срывов и чат со мной на весь поток</p>
-      <a href="https://t.me/leranachevkina_bot" target="_blank" rel="noopener" style="margin-top: 6px; width: 100%; height: 58px; border-radius: 18px; background: #2A211F; color: #F7F2ED; font-weight: 800; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Присоединиться</a>
-      <span style="font-size: 12.5px; color: #7A6662">Старт потока: 24 ноября</span>
-    </div>
-  </section>
-
-  <!-- ========== 2 · ЧТО ВНУТРИ ========== -->
-  <section id="program" style="padding: 56px 14px 56px">
-    <h2 class="u" style="margin: 0 6px 24px; font-weight: 600; font-size: 22px; line-height: 1.2; text-transform: uppercase">Что внутри <span style="color: #D9798A">потока</span></h2>
-
-    <article class="rv" style="background: #FFFFFF; border-radius: 30px; overflow: hidden">
-      <img src="images/kick.webp" alt="Тренировка с резинкой дома" style="width: 100%; height: 340px; object-fit: cover; object-position: 50% 42%; display: block">
-      <div style="padding: 22px 20px 24px">
-        <h3 class="u" style="margin: 0 0 12px; font-weight: 700; font-size: 20px; text-transform: uppercase">Тренировки дома</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5E4D49">Включаешь видео и повторяешь за мной. Работаем с глубокими мышцами живота, которые не включают ни скручивания, ни планка. Плюс спина, осанка и пропорции низа и верха.</p>
-      </div>
-    </article>
-
-    <article class="rv" style="margin-top: 12px; background: #FFFFFF; border-radius: 30px; overflow: hidden">
-      <img src="images/dessert.webp" alt="Десерт с ягодами" style="width: 100%; height: 340px; object-fit: cover; object-position: 50% 45%; display: block">
-      <div style="padding: 22px 20px 24px">
-        <h3 class="u" style="margin: 0 0 12px; font-weight: 700; font-size: 20px; line-height: 1.2; text-transform: uppercase">Питание без кухонных весов</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5E4D49">Собираешь тарелку по правилу и меряешь порции ладонью. 80% нормальной еды и 20% на вкусняшки: даже кусок пиццы можно, главное правильно вписать.</p>
-      </div>
-    </article>
-
-    <article class="rv" style="margin-top: 12px; background: #FFFFFF; border-radius: 30px; overflow: hidden">
-      <img src="images/tabchat.webp" alt="Чат потока в телеграме на планшете" style="width: 100%; height: 320px; object-fit: cover; object-position: 40% 32%; display: block">
-      <div style="padding: 22px 20px 24px">
-        <h3 class="u" style="margin: 0 0 12px; font-weight: 700; font-size: 20px; text-transform: uppercase">Чат и эфиры со мной</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5E4D49">Закрытый чат на все 4 недели, где девочки идут к одной цели вместе. Раз в неделю прямой эфир: разбираю ваши вопросы и рационы. Обратная связь от меня каждые 2–3 дня.</p>
-      </div>
-    </article>
-  </section>
-
-  <!-- ========== 2.5 · РАСПИСАНИЕ ========== -->
-  <section id="schedule" style="padding: 0 14px 56px">
-    <h2 class="u" style="margin: 0 6px 24px; font-weight: 600; font-size: 22px; line-height: 1.2; text-transform: uppercase">Расписание <span style="color: #D9798A">по неделям</span></h2>
-    <div class="sch-stack">
-<article class="wk" style="top: 16px; padding: 22px 18px 24px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px"><h3 class="u" style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em">Неделя <span style="color: #D9798A">1</span></h3><span class="wk-dates">24–30 ноября</span></div>
-<ol>
-<li class="srow"><span class="sday">ВТ<span>24</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 1</p><p class="ssub">гайд «Здоровая тарелка», меню и список продуктов</p><p class="ssub">мотивационный подкаст, точка А</p></div></li>
-<li class="srow"><span class="sday">СР<span>25</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Вся правда о КБЖУ»</p><p class="ssub">гайд «ПП-рецепты дома», подборка сладостей</p></div></li>
-<li class="srow"><span class="sday">ЧТ<span>26</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 2</p><p class="ssub">подкаст «Кортизоловый живот», гайд «Без вздутия»</p></div></li>
-<li class="srow"><span class="sday">ПТ<span>27</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Целлюлит и отеки»</p><p class="ssub">гайд «Кусочничество»</p></div></li>
-<li class="srow"><span class="sday">СБ<span>28</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 3</p><p class="ssub">гайд «Код упругой кожи», подкаст «Массажи и скрабы»</p></div></li>
-<li class="srow"><span class="sday">ВС<span>29</span></span><span class="sdot" style="background: #FFFFFF; border: 3.5px solid #2A211F" aria-hidden="true"></span><div><p class="sti">Прямой эфир</p><p class="ssub">разбираем первую неделю</p></div></li>
-<li class="srow last"><span class="sday">ПН<span>30</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Разгрузка</p><p class="ssub">итоги недели по плюсикам</p></div></li>
-</ol>
-</article>
-<article class="wk" style="top: 30px; padding: 22px 18px 24px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px"><h3 class="u" style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em">Неделя <span style="color: #D9798A">2</span></h3><span class="wk-dates">1–7 декабря</span></div>
-<ol>
-<li class="srow"><span class="sday">ВТ<span>1</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 4</p><p class="ssub">подкаст «Почему мы сдаемся», гайд «Зацикленное мышление»</p></div></li>
-<li class="srow"><span class="sday">СР<span>2</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка на живот</p><p class="ssub">подкаст «Мышцы живота», гайд «Вкусная вода»</p></div></li>
-<li class="srow"><span class="sday">ЧТ<span>3</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 5</p><p class="ssub">легкий день</p></div></li>
-<li class="srow"><span class="sday">ПТ<span>4</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Раскатка на ролле</p><p class="ssub">подкаст «МФР: ролл и мячик»</p></div></li>
-<li class="srow"><span class="sday">СБ<span>5</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 6</p><p class="ssub">готовим вопросы к эфиру</p></div></li>
-<li class="srow"><span class="sday">ВС<span>6</span></span><span class="sdot" style="background: #FFFFFF; border: 3.5px solid #2A211F" aria-hidden="true"></span><div><p class="sti">Эфир с разбором вопросов</p></div></li>
-<li class="srow last"><span class="sday">ПН<span>7</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Разгрузка</p><p class="ssub">итоги недели по плюсикам</p></div></li>
-</ol>
-</article>
-<article class="wk" style="top: 44px; padding: 22px 18px 24px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px"><h3 class="u" style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em">Неделя <span style="color: #D9798A">3</span></h3><span class="wk-dates">8–14 декабря</span></div>
-<ol>
-<li class="srow"><span class="sday">ВТ<span>8</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 7</p><p class="ssub">гайд «Альтернатива продуктам»</p></div></li>
-<li class="srow"><span class="sday">СР<span>9</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Неуверенность и неприятие себя»</p><p class="ssub">гайд «Дорогой дофамин и дешевый»</p></div></li>
-<li class="srow"><span class="sday">ЧТ<span>10</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 8</p><p class="ssub">подкаст «Тяга к сладкому и соленому»</p></div></li>
-<li class="srow"><span class="sday">ПТ<span>11</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Срывы на выходных»</p><p class="ssub">гайд «Как пережить застолье»</p></div></li>
-<li class="srow"><span class="sday">СБ<span>12</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 9</p><p class="ssub">готовим вопросы к эфиру</p></div></li>
-<li class="srow"><span class="sday">ВС<span>13</span></span><span class="sdot" style="background: #FFFFFF; border: 3.5px solid #2A211F" aria-hidden="true"></span><div><p class="sti">Эфир</p><p class="ssub">итоги недели по плюсикам</p></div></li>
-<li class="srow last"><span class="sday">ПН<span>14</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Разгрузка</p><p class="ssub">отдыхаем и закрепляем</p></div></li>
-</ol>
-</article>
-<article class="wk" style="top: 58px; padding: 22px 18px 24px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px"><h3 class="u" style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em">Неделя <span style="color: #D9798A">4</span></h3><span class="wk-dates">15–21 декабря</span></div>
-<ol>
-<li class="srow"><span class="sday">ВТ<span>15</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 10</p><p class="ssub">подкаст «Как добрать белок», гайд «Дисциплина и привычки»</p></div></li>
-<li class="srow"><span class="sday">СР<span>16</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Маленькие ежедневные шаги»</p></div></li>
-<li class="srow"><span class="sday">ЧТ<span>17</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 11</p><p class="ssub">подкаст «Как двигаться, когда нет настроения»</p></div></li>
-<li class="srow"><span class="sday">ПТ<span>18</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Другие лучше меня»</p></div></li>
-<li class="srow"><span class="sday">СБ<span>19</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 12</p><p class="ssub">гайд «Как внедрять новое без выгорания», трекер привычек</p></div></li>
-<li class="srow"><span class="sday">ВС<span>20</span></span><span class="sdot" style="background: #FFFFFF; border: 3.5px solid #2A211F" aria-hidden="true"></span><div><p class="sti">Финальный эфир и точка Б</p><p class="ssub">фото и замеры утром</p></div></li>
-<li class="srow last"><span class="sday">ПН<span>21</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Подводим итоги потока</p><p class="ssub">празднуем ваши результаты</p></div></li>
-</ol>
-</article>
-    </div>
-  </section>
-
-  <!-- ========== 3 · БИБЛИОТЕКА ========== -->
-  <section id="guides" style="padding: 0 0 20px">
-    <div style="padding: 0 20px">
-      <h2 class="u" style="margin: 0 0 8px; font-weight: 600; font-size: 22px; line-height: 1.2; text-transform: uppercase">Гайды и подкасты,<br><span style="color: #D9798A">которые остаются у тебя навсегда</span></h2>
-      <div style="margin: 6px 0 20px; display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 6px 0 16px; border-radius: 99px; background: #FFFFFF; font-size: 13.5px; font-weight: 700">Листай вправо<span class="nudge" style="width: 28px; height: 28px; border-radius: 50%; background: #D9798A; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
-    </div>
-
-    <div class="lib" style="display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 6px; scroll-padding-left: 20px">
-      <div style="flex: 0 0 200px; height: 270px; border-radius: 24px; overflow: hidden">
-        <img src="images/tabguide.webp" alt="Гайд на планшете" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block">
-      </div>
-      <div style="flex: 0 0 200px; height: 270px; border-radius: 24px; background: #FFFFFF; position: relative; overflow: hidden; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
-        <div style="position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(242,196,214,0.85) 0%, rgba(242,196,214,0) 70%)"></div>
-        <svg style="position: absolute; left: 14px; top: 40px; filter: drop-shadow(0 0 16px rgba(232,140,150,0.65))" width="74" height="58" viewBox="0 0 74 58" aria-hidden="true"><path d="M2 7a5 5 0 0 1 5-5h18l7 6h35a5 5 0 0 1 5 5v40a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#CC7088"></path><rect x="2" y="13" width="70" height="43" rx="6" fill="#F0A0A6"></rect></svg>
-        <svg style="position: absolute; right: 18px; top: 16px" width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.1 7.6.6-5.8 5 1.8 7.4L12 17.6 5.5 21.6l1.8-7.4-5.8-5 7.6-.6z" fill="#F6D3E1"></path></svg>
-        <span style="position: relative; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #7A6662">ГАЙД</span>
-        <span class="u" style="position: relative; font-weight: 600; font-size: 16px; line-height: 1.2">Лимфодренаж и рельеф без насилия</span>
-      </div>
-      <div style="flex: 0 0 270px; height: 270px; border-radius: 24px; overflow: hidden; background: #FFFFFF"><img src="images/g_plate.webp" alt="Гайд «Здоровая тарелка»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-      <div style="flex: 0 0 270px; height: 270px; border-radius: 24px; overflow: hidden; background: #FFFFFF"><img src="images/g_glutes.webp" alt="Гайд «Ягодицы и плоский живот»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-      <div style="flex: 0 0 270px; height: 270px; border-radius: 24px; overflow: hidden; background: #FFFFFF"><img src="images/g_kusach.webp" alt="Гайд «Кусачество»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-      <div style="flex: 0 0 270px; height: 270px; border-radius: 24px; overflow: hidden; background: #FFFFFF"><img src="images/g_queen.webp" alt="Гайд «Королева своей жизни»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-      <div style="flex: 0 0 190px; height: 270px; border-radius: 24px; overflow: hidden; background: #FFFFFF"><img src="images/g_menu.webp" alt="Гайд «Меню для твоего стройного тела»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-      <div style="flex: 0 0 218px; height: 270px; border-radius: 24px; overflow: hidden; background: #212A36"><img src="images/p_motiv.webp" alt="Подкаст «Ловушка мотивации»" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-      <div style="flex: 0 0 185px; height: 270px; border-radius: 24px; overflow: hidden; background: #212A36"><img src="images/p_trig.webp" alt="Гид «Продукты-триггеры»" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-      <div style="flex: 0 0 198px; height: 270px; border-radius: 24px; overflow: hidden; background: #212A36"><img src="images/p_sweet.webp" alt="Подборка сладостей" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-    </div>
-  </section>
-
-  <!-- ========== 3.5 · СТОИМОСТЬ ========== -->
-  <section id="price" style="padding: 40px 14px 0">
-    <h2 class="u" style="margin: 0 6px 20px; font-weight: 600; font-size: 22px; line-height: 1.2; text-transform: uppercase">Стоимость <span style="color: #D9798A">участия</span></h2>
-    <div style="display: flex; flex-direction: column; gap: 12px">
-      <article class="rv" style="background: #FFFFFF; border-radius: 32px; padding: 30px 22px 26px; text-align: center; display: flex; flex-direction: column; align-items: center">
-        <h3 class="u" style="margin: 0; font-weight: 700; font-size: 20px; text-transform: uppercase">16–20 ноября</h3>
-        <p class="u" style="margin: 16px 0 0; font-weight: 700; font-size: 48px; line-height: 1; letter-spacing: -0.03em; color: #D9798A">5 900 ₽</p>
-        <p style="margin: 10px 0 0; font-size: 16px; font-weight: 700; color: #7A6662">≈ 215 BYN</p>
-        <p style="margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgba(42,33,31,0.1); width: 100%; font-size: 15.5px; line-height: 1.55; color: #5E4D49">Цена для тех, кто заходит в первые дни продаж</p>
-      </article>
-      <article class="rv" style="background: #FFFFFF; border-radius: 32px; padding: 30px 22px 26px; text-align: center; display: flex; flex-direction: column; align-items: center">
-        <h3 class="u" style="margin: 0; font-weight: 700; font-size: 20px; text-transform: uppercase">21–23 ноября</h3>
-        <p class="u" style="margin: 16px 0 0; font-weight: 700; font-size: 48px; line-height: 1; letter-spacing: -0.03em; color: #2A211F">7 400 ₽</p>
-        <p style="margin: 10px 0 0; font-size: 16px; font-weight: 700; color: #7A6662">≈ 270 BYN</p>
-        <p style="margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgba(42,33,31,0.1); width: 100%; font-size: 15.5px; line-height: 1.55; color: #5E4D49">Последние дни перед стартом потока</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ========== 4 · ФИНАЛ ========== -->
-  <section id="join" style="position: relative; margin-top: 40px; height: 560px; overflow: hidden">
-    <img src="images/dumb.webp" alt="" style="-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 96%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 96%); position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block">
-    <div style="position: absolute; inset: -2px; background: linear-gradient(to bottom, #F7F2ED 0%, #F7F2ED 4%, rgba(247,242,237,0.2) 40%, rgba(247,242,237,0.85) 78%, #F7F2ED 97%)"></div>
-    <div style="position: absolute; left: 20px; right: 20px; top: 0; text-align: center">
-      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #7A6662">СТАРТ ПОТОКА</span>
-      <p class="u" style="margin: 8px 0 0; font-weight: 900; font-size: 56px; line-height: 1; letter-spacing: -0.04em">24.11</p>
-    </div>
-    <div style="position: absolute; left: 20px; right: 20px; bottom: 36px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
-      <p style="margin: 0; font-size: 15.5px; line-height: 1.5; font-weight: 600; max-width: 320px">4 недели тренировок, питания и поддержки. Начинаем вместе</p>
-      <a href="https://t.me/leranachevkina_bot" target="_blank" rel="noopener" style="width: 100%; height: 60px; border-radius: 18px; background: #2A211F; color: #F7F2ED; font-weight: 800; font-size: 16px; text-decoration: none; display: flex; align-items: center; justify-content: center">Присоединиться</a>
-    </div>
-  </section>
-
-
-  <!-- ========== 5 · ВОПРОСЫ ========== -->
-  <section id="faq" style="padding: 56px 16px 20px">
-    <h2 class="u" style="margin: 0 4px 22px; font-weight: 600; font-size: 22px; line-height: 1.2; text-transform: uppercase">Остались <span style="color: #D9798A">вопросы?</span></h2>
-    <div style="display: flex; flex-direction: column; gap: 8px">
-      <details class="qa" style="background: #FFFFFF; border-radius: 22px; padding: 0 18px">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 64px; padding: 14px 0; font-weight: 700; font-size: 15.5px; line-height: 1.35">Как проходит поток?<span class="pl" style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p style="margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: #5E4D49">Старт 24 ноября, длится 4 недели. Все материалы лежат в закрытом канале, а в чате мы общаемся, делимся результатами и поддерживаем друг друга. Раз в неделю эфир, обратная связь от меня каждые 2–3 дня.</p>
-      </details>
-      <details class="qa" style="background: #FFFFFF; border-radius: 22px; padding: 0 18px">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 64px; padding: 14px 0; font-weight: 700; font-size: 15.5px; line-height: 1.35">Обязательно скидывать фото до и после?<span class="pl" style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p style="margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: #5E4D49">Нет. Фото нужны в первую очередь тебе, чтобы видеть прогресс, даже когда весы стоят. Можешь прислать их мне в личку, а не в общий чат, или не присылать вовсе.</p>
-      </details>
-      <details class="qa" style="background: #FFFFFF; border-radius: 22px; padding: 0 18px">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 64px; padding: 14px 0; font-weight: 700; font-size: 15.5px; line-height: 1.35">Нужно будет считать калории?<span class="pl" style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p style="margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: #5E4D49">Не обязательно. Можно идти по правилу тарелки и мерить порции ладонью, а можно считать, если тебе так спокойнее.</p>
-      </details>
-      <details class="qa" style="background: #FFFFFF; border-radius: 22px; padding: 0 18px">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 64px; padding: 14px 0; font-weight: 700; font-size: 15.5px; line-height: 1.35">Раньше не получалось. Почему сейчас получится?<span class="pl" style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p style="margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: #5E4D49">Здесь нет жёстких диет и марафона на силе воли. Ты ешь нормальную еду, тренируешься дома и не остаёшься одна: я рядом весь поток и вижу, где ты буксуешь.</p>
-      </details>
-      <details class="qa" style="background: #FFFFFF; border-radius: 22px; padding: 0 18px">
-        <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 64px; padding: 14px 0; font-weight: 700; font-size: 15.5px; line-height: 1.35">Что останется после потока?<span class="pl" style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-        <p style="margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: #5E4D49">Гайды, подкасты и записи эфиров остаются у тебя навсегда. Возвращайся к ним сколько угодно.</p>
-      </details>
-    </div>
-    <a href="https://t.me/leranach" target="_blank" rel="noopener" style="margin: 14px auto 0; width: fit-content; height: 48px; padding: 0 22px; border-radius: 99px; background: #F2E1DF; color: #2A211F; font-weight: 700; font-size: 14.5px; text-decoration: none; display: flex; align-items: center; justify-content: center">Не нашла ответ? Напиши мне</a>
-  </section>
-
-  <!-- ========== 6 · ПОДВАЛ ========== -->
-  <footer style="margin-top: 56px; padding: 40px 20px 40px; background: #2A211F; color: #F7F2ED; display: flex; flex-direction: column; gap: 24px">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
-      <span class="u" style="font-weight: 700; font-size: 15px">Leranachevkina<span style="color: #E8A3AF">.</span></span>
-      <a href="https://t.me/leranach" target="_blank" rel="noopener" style="height: 40px; padding: 0 16px; border-radius: 13px; background: #E8C3C2; color: #2A211F; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center">Telegram</a>
-    </div>
-    <nav style="display: flex; flex-direction: column; gap: 12px; font-size: 13.5px">
-      <a href="privacy.html" style="color: #D9CBC6">Политика обработки персональных данных</a>
-      <a href="consent.html" style="color: #D9CBC6">Согласие на обработку персональных данных</a>
-      <a href="ads.html" style="color: #D9CBC6">Согласие на получение информационной и рекламной рассылки</a>
-      <a href="offer.html" style="color: #D9CBC6">Публичная оферта</a>
-    </nav>
-    <div style="padding-top: 18px; border-top: 1px solid rgba(247,242,237,0.12); font-size: 12.5px; line-height: 1.6; color: #B8A8A3">ИП Начевкина Валерия Витальевна, УНП 791417634 · lera3vitalevna@gmail.com<br>© 2026 Leranachevkina. Все права защищены</div>
-  </footer>
-
-</main>
-</div>
-</div>
-<div class="v-d">
-<div style="background: #F7F2ED; color: #2A211F; font-family: 'Manrope', sans-serif; overflow: hidden; overflow: clip">
-
-  <!-- ===== ШАПКА ===== -->
-  <header class="wrap" style="display: flex; align-items: center; justify-content: space-between; height: 92px">
-    <span class="u" style="font-weight: 700; font-size: 16px">Leranachevkina<span style="color: #D9798A">.</span></span>
-    <nav style="display: flex; gap: 40px; font-size: 15px; font-weight: 600">
-      <a href="#d-program" style="text-decoration: none">Что внутри потока</a>
-      <a href="#d-schedule" style="text-decoration: none">Расписание</a>
-      <a href="#d-guides" style="text-decoration: none">Гайды и подкасты</a>
-      <a href="#d-faq" style="text-decoration: none">Вопросы</a>
-    </nav>
-    <a href="https://t.me/leranachevkina_bot" target="_blank" rel="noopener" style="height: 46px; padding: 0 22px; border-radius: 14px; background: #2A211F; color: #F7F2ED; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center">Присоединиться</a>
-  </header>
-
-  <!-- ===== ПЕРВЫЙ ЭКРАН · баннер, Лера выходит за верх ===== -->
-  <section class="wrap" style="padding-top: 110px; padding-bottom: 40px">
-    <div style="position: relative; height: 560px; border-radius: 40px; background: linear-gradient(115deg, #C25E73 0%, #D9798A 38%, #EBB3B9 72%, #F4D9D6 100%)">
-      <div style="position: absolute; inset: 0; border-radius: 40px; overflow: hidden; pointer-events: none">
-        <div style="position: absolute; right: 60px; top: 40px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 68%)"></div>
-        <div style="position: absolute; left: -120px; bottom: -200px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(42,33,31,0.18) 0%, rgba(42,33,31,0) 70%)"></div>
-      </div>
-
-      <div class="hcopy" style="position: relative; z-index: 2; height: 100%; padding: 0 0 0 72px; display: flex; flex-direction: column; justify-content: center; gap: 18px; max-width: 760px; color: #FFFFFF">
-        <span style="align-self: flex-start; height: 36px; padding: 0 16px; border-radius: 99px; background: rgba(255,255,255,0.22); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; display: inline-flex; align-items: center">ПОТОК НА 4 НЕДЕЛИ · СТАРТ 24 НОЯБРЯ</span>
-        <h1 class="u hero-h1" style="margin: 0; font-weight: 700; font-size: 118px; line-height: 0.95; letter-spacing: -0.04em">АПГРЕЙД</h1>
-        <p class="u" style="margin: 4px 0 0; font-weight: 600; font-size: 26px; line-height: 1.2; text-transform: uppercase">Новая версия тебя за 4 недели</p>
-        <p style="margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; max-width: 470px">Тренировки дома, питание без срывов и чат со мной на весь поток</p>
-        <div style="display: flex; gap: 12px; margin-top: 10px">
-          <a href="https://t.me/leranachevkina_bot" target="_blank" rel="noopener" style="height: 60px; padding: 0 34px; border-radius: 18px; background: #2A211F; color: #F7F2ED; font-weight: 800; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center">Присоединиться</a>
-          <a href="#d-program" style="height: 60px; padding: 0 28px; border-radius: 18px; background: rgba(255,255,255,0.25); color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center">Что внутри</a>
-        </div>
-      </div>
-
-      <img class="lera" src="images/stretch_cut2.webp" alt="Лера Начевкина на тренировке дома" style="position: absolute; z-index: 1; right: 70px; bottom: 0; height: 690px; width: auto; display: block">
-    </div>
-  </section>
-
-  <!-- ===== ЧТО ВНУТРИ ===== -->
-  <section id="d-program" class="wrap" style="padding-top: 90px; padding-bottom: 40px">
-    <h2 class="u rv" style="margin: 0 0 36px; font-weight: 600; font-size: 40px; line-height: 1.15; text-transform: uppercase">Что внутри <span style="color: #D9798A">потока</span></h2>
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
-      <article class="card rv" style="background: #FFFFFF; border-radius: 32px; overflow: hidden">
-        <img src="images/kick.webp" alt="Тренировка с резинкой дома" style="width: 100%; height: 380px; object-fit: cover; object-position: 50% 42%; display: block">
-        <div style="padding: 26px 26px 30px">
-          <h3 class="u" style="margin: 0 0 12px; font-weight: 700; font-size: 21px; text-transform: uppercase">Тренировки дома</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #5E4D49">Включаешь видео и повторяешь за мной. Работаем с глубокими мышцами живота, которые не включают ни скручивания, ни планка. Плюс спина, осанка и пропорции низа и верха.</p>
-        </div>
-      </article>
-      <article class="card rv" style="background: #FFFFFF; border-radius: 32px; overflow: hidden">
-        <img src="images/dessert.webp" alt="Десерт с ягодами" style="width: 100%; height: 380px; object-fit: cover; object-position: 50% 45%; display: block">
-        <div style="padding: 26px 26px 30px">
-          <h3 class="u" style="margin: 0 0 12px; font-weight: 700; font-size: 21px; text-transform: uppercase">Питание без кухонных весов</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #5E4D49">Собираешь тарелку по правилу и меряешь порции ладонью. 80% нормальной еды и 20% на вкусняшки: даже кусок пиццы можно, главное правильно вписать.</p>
-        </div>
-      </article>
-      <article class="card rv" style="background: #FFFFFF; border-radius: 32px; overflow: hidden">
-        <img src="images/tabchat.webp" alt="Чат потока в телеграме на планшете" style="width: 100%; height: 380px; object-fit: cover; object-position: 40% 32%; display: block">
-        <div style="padding: 26px 26px 30px">
-          <h3 class="u" style="margin: 0 0 12px; font-weight: 700; font-size: 21px; text-transform: uppercase">Чат и эфиры со мной</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #5E4D49">Закрытый чат на все 4 недели, где девочки идут к одной цели вместе. Раз в неделю прямой эфир: разбираю ваши вопросы и рационы. Обратная связь от меня каждые 2–3 дня.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== РАСПИСАНИЕ · стопка ===== -->
-  <section id="d-schedule" class="wrap" style="padding-top: 60px; padding-bottom: 40px">
-    <h2 class="u rv" style="margin: 0 0 36px; font-weight: 600; font-size: 40px; line-height: 1.15; text-transform: uppercase">Расписание <span style="color: #D9798A">по неделям</span></h2>
-    <div class="sch-stack" style="max-width: 1100px; gap: 36px">
-<article class="wk" style="top: 40px">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px"><h3 class="u" style="margin: 0; font-weight: 700; font-size: 44px; line-height: 1; text-transform: uppercase; letter-spacing: -0.03em">Неделя <span style="color: #D9798A">1</span></h3><span class="wk-dates">24–30 ноября</span></div>
-<ol>
-<li class="srow"><span class="sday">ВТ<span>24</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 1</p><p class="ssub">гайд «Здоровая тарелка», меню и список продуктов</p><p class="ssub">мотивационный подкаст, точка А</p></div></li>
-<li class="srow"><span class="sday">СР<span>25</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Вся правда о КБЖУ»</p><p class="ssub">гайд «ПП-рецепты дома», подборка сладостей</p></div></li>
-<li class="srow"><span class="sday">ЧТ<span>26</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 2</p><p class="ssub">подкаст «Кортизоловый живот», гайд «Без вздутия»</p></div></li>
-<li class="srow"><span class="sday">ПТ<span>27</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Целлюлит и отеки»</p><p class="ssub">гайд «Кусочничество»</p></div></li>
-<li class="srow"><span class="sday">СБ<span>28</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 3</p><p class="ssub">гайд «Код упругой кожи», подкаст «Массажи и скрабы»</p></div></li>
-<li class="srow"><span class="sday">ВС<span>29</span></span><span class="sdot" style="background: #FFFFFF; border: 3.5px solid #2A211F" aria-hidden="true"></span><div><p class="sti">Прямой эфир</p><p class="ssub">разбираем первую неделю</p></div></li>
-<li class="srow last"><span class="sday">ПН<span>30</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Разгрузка</p><p class="ssub">итоги недели по плюсикам</p></div></li>
-</ol>
-</article>
-<article class="wk" style="top: 58px">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px"><h3 class="u" style="margin: 0; font-weight: 700; font-size: 44px; line-height: 1; text-transform: uppercase; letter-spacing: -0.03em">Неделя <span style="color: #D9798A">2</span></h3><span class="wk-dates">1–7 декабря</span></div>
-<ol>
-<li class="srow"><span class="sday">ВТ<span>1</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 4</p><p class="ssub">подкаст «Почему мы сдаемся», гайд «Зацикленное мышление»</p></div></li>
-<li class="srow"><span class="sday">СР<span>2</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка на живот</p><p class="ssub">подкаст «Мышцы живота», гайд «Вкусная вода»</p></div></li>
-<li class="srow"><span class="sday">ЧТ<span>3</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 5</p><p class="ssub">легкий день</p></div></li>
-<li class="srow"><span class="sday">ПТ<span>4</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Раскатка на ролле</p><p class="ssub">подкаст «МФР: ролл и мячик»</p></div></li>
-<li class="srow"><span class="sday">СБ<span>5</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 6</p><p class="ssub">готовим вопросы к эфиру</p></div></li>
-<li class="srow"><span class="sday">ВС<span>6</span></span><span class="sdot" style="background: #FFFFFF; border: 3.5px solid #2A211F" aria-hidden="true"></span><div><p class="sti">Эфир с разбором вопросов</p></div></li>
-<li class="srow last"><span class="sday">ПН<span>7</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Разгрузка</p><p class="ssub">итоги недели по плюсикам</p></div></li>
-</ol>
-</article>
-<article class="wk" style="top: 76px">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px"><h3 class="u" style="margin: 0; font-weight: 700; font-size: 44px; line-height: 1; text-transform: uppercase; letter-spacing: -0.03em">Неделя <span style="color: #D9798A">3</span></h3><span class="wk-dates">8–14 декабря</span></div>
-<ol>
-<li class="srow"><span class="sday">ВТ<span>8</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 7</p><p class="ssub">гайд «Альтернатива продуктам»</p></div></li>
-<li class="srow"><span class="sday">СР<span>9</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Неуверенность и неприятие себя»</p><p class="ssub">гайд «Дорогой дофамин и дешевый»</p></div></li>
-<li class="srow"><span class="sday">ЧТ<span>10</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 8</p><p class="ssub">подкаст «Тяга к сладкому и соленому»</p></div></li>
-<li class="srow"><span class="sday">ПТ<span>11</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Срывы на выходных»</p><p class="ssub">гайд «Как пережить застолье»</p></div></li>
-<li class="srow"><span class="sday">СБ<span>12</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 9</p><p class="ssub">готовим вопросы к эфиру</p></div></li>
-<li class="srow"><span class="sday">ВС<span>13</span></span><span class="sdot" style="background: #FFFFFF; border: 3.5px solid #2A211F" aria-hidden="true"></span><div><p class="sti">Эфир</p><p class="ssub">итоги недели по плюсикам</p></div></li>
-<li class="srow last"><span class="sday">ПН<span>14</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Разгрузка</p><p class="ssub">отдыхаем и закрепляем</p></div></li>
-</ol>
-</article>
-<article class="wk" style="top: 94px">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px"><h3 class="u" style="margin: 0; font-weight: 700; font-size: 44px; line-height: 1; text-transform: uppercase; letter-spacing: -0.03em">Неделя <span style="color: #D9798A">4</span></h3><span class="wk-dates">15–21 декабря</span></div>
-<ol>
-<li class="srow"><span class="sday">ВТ<span>15</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 10</p><p class="ssub">подкаст «Как добрать белок», гайд «Дисциплина и привычки»</p></div></li>
-<li class="srow"><span class="sday">СР<span>16</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Маленькие ежедневные шаги»</p></div></li>
-<li class="srow"><span class="sday">ЧТ<span>17</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 11</p><p class="ssub">подкаст «Как двигаться, когда нет настроения»</p></div></li>
-<li class="srow"><span class="sday">ПТ<span>18</span></span><span class="sdot" style="background: #2A211F" aria-hidden="true"></span><div><p class="sti">Подкаст «Другие лучше меня»</p></div></li>
-<li class="srow"><span class="sday">СБ<span>19</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Тренировка 12</p><p class="ssub">гайд «Как внедрять новое без выгорания», трекер привычек</p></div></li>
-<li class="srow"><span class="sday">ВС<span>20</span></span><span class="sdot" style="background: #FFFFFF; border: 3.5px solid #2A211F" aria-hidden="true"></span><div><p class="sti">Финальный эфир и точка Б</p><p class="ssub">фото и замеры утром</p></div></li>
-<li class="srow last"><span class="sday">ПН<span>21</span></span><span class="sdot" style="background: #E3A0AE" aria-hidden="true"></span><div><p class="sti">Подводим итоги потока</p><p class="ssub">празднуем ваши результаты</p></div></li>
-</ol>
-</article>
-    </div>
-  </section>
-
-  <!-- ===== ГАЙДЫ · бегущая лента ===== -->
-  <section id="d-guides" style="padding-top: 100px; padding-bottom: 20px">
-    <div class="wrap" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 36px">
-      <h2 class="u rv" style="margin: 0; font-weight: 600; font-size: 40px; line-height: 1.15; text-transform: uppercase">Гайды и подкасты,<br><span style="color: #D9798A">которые остаются у тебя навсегда</span></h2>
-      <span style="flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 99px; background: #FFFFFF; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; color: #5E4D49">Наведи, чтобы остановить</span>
-    </div>
-    <div class="marq" style="overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%)">
-      <div class="track" style="display: flex; gap: 14px; width: max-content">
-        
-          <div style="display: flex; gap: 14px">
-            <div class="gc" style="flex: 0 0 255px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/tabguide.webp" alt="Гайд на планшете" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"></div>
-            <div class="gc" style="flex: 0 0 255px; height: 345px; border-radius: 28px; background: #FFFFFF; position: relative; overflow: hidden; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
-              <div style="position: absolute; right: -90px; bottom: -90px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(242,196,214,0.85) 0%, rgba(242,196,214,0) 70%)"></div>
-              <svg style="position: absolute; left: 18px; top: 52px; filter: drop-shadow(0 0 18px rgba(232,140,150,0.65))" width="92" height="72" viewBox="0 0 74 58" aria-hidden="true"><path d="M2 7a5 5 0 0 1 5-5h18l7 6h35a5 5 0 0 1 5 5v40a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#CC7088"></path><rect x="2" y="13" width="70" height="43" rx="6" fill="#F0A0A6"></rect></svg>
-              <svg style="position: absolute; right: 22px; top: 20px" width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.1 7.6.6-5.8 5 1.8 7.4L12 17.6 5.5 21.6l1.8-7.4-5.8-5 7.6-.6z" fill="#F6D3E1"></path></svg>
-              <span style="position: relative; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #7A6662">ГАЙД</span>
-              <span class="u" style="position: relative; font-weight: 600; font-size: 19px; line-height: 1.2">Лимфодренаж и рельеф без насилия</span>
-            </div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_plate.webp" alt="Гайд «Здоровая тарелка»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_glutes.webp" alt="Гайд «Ягодицы и плоский живот»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_kusach.webp" alt="Гайд «Кусачество»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_queen.webp" alt="Гайд «Королева своей жизни»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 243px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_menu.webp" alt="Гайд «Меню для твоего стройного тела»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 278px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36"><img src="images/p_motiv.webp" alt="Подкаст «Ловушка мотивации»" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-            <div class="gc" style="flex: 0 0 236px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36"><img src="images/p_trig.webp" alt="Гид «Продукты-триггеры»" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-            <div class="gc" style="flex: 0 0 253px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36; margin-right: 0"><img src="images/p_sweet.webp" alt="Подборка сладостей" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-          </div>
-        
-          <div style="display: flex; gap: 14px">
-            <div class="gc" style="flex: 0 0 255px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/tabguide.webp" alt="Гайд на планшете" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"></div>
-            <div class="gc" style="flex: 0 0 255px; height: 345px; border-radius: 28px; background: #FFFFFF; position: relative; overflow: hidden; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
-              <div style="position: absolute; right: -90px; bottom: -90px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(242,196,214,0.85) 0%, rgba(242,196,214,0) 70%)"></div>
-              <svg style="position: absolute; left: 18px; top: 52px; filter: drop-shadow(0 0 18px rgba(232,140,150,0.65))" width="92" height="72" viewBox="0 0 74 58" aria-hidden="true"><path d="M2 7a5 5 0 0 1 5-5h18l7 6h35a5 5 0 0 1 5 5v40a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#CC7088"></path><rect x="2" y="13" width="70" height="43" rx="6" fill="#F0A0A6"></rect></svg>
-              <svg style="position: absolute; right: 22px; top: 20px" width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.1 7.6.6-5.8 5 1.8 7.4L12 17.6 5.5 21.6l1.8-7.4-5.8-5 7.6-.6z" fill="#F6D3E1"></path></svg>
-              <span style="position: relative; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #7A6662">ГАЙД</span>
-              <span class="u" style="position: relative; font-weight: 600; font-size: 19px; line-height: 1.2">Лимфодренаж и рельеф без насилия</span>
-            </div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_plate.webp" alt="Гайд «Здоровая тарелка»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_glutes.webp" alt="Гайд «Ягодицы и плоский живот»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_kusach.webp" alt="Гайд «Кусачество»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_queen.webp" alt="Гайд «Королева своей жизни»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 243px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_menu.webp" alt="Гайд «Меню для твоего стройного тела»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 278px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36"><img src="images/p_motiv.webp" alt="Подкаст «Ловушка мотивации»" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-            <div class="gc" style="flex: 0 0 236px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36"><img src="images/p_trig.webp" alt="Гид «Продукты-триггеры»" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-            <div class="gc" style="flex: 0 0 253px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36; margin-right: 0"><img src="images/p_sweet.webp" alt="Подборка сладостей" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-          </div>
-        
-          <div style="display: flex; gap: 14px">
-            <div class="gc" style="flex: 0 0 255px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/tabguide.webp" alt="Гайд на планшете" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"></div>
-            <div class="gc" style="flex: 0 0 255px; height: 345px; border-radius: 28px; background: #FFFFFF; position: relative; overflow: hidden; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
-              <div style="position: absolute; right: -90px; bottom: -90px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(242,196,214,0.85) 0%, rgba(242,196,214,0) 70%)"></div>
-              <svg style="position: absolute; left: 18px; top: 52px; filter: drop-shadow(0 0 18px rgba(232,140,150,0.65))" width="92" height="72" viewBox="0 0 74 58" aria-hidden="true"><path d="M2 7a5 5 0 0 1 5-5h18l7 6h35a5 5 0 0 1 5 5v40a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#CC7088"></path><rect x="2" y="13" width="70" height="43" rx="6" fill="#F0A0A6"></rect></svg>
-              <svg style="position: absolute; right: 22px; top: 20px" width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.1 7.6.6-5.8 5 1.8 7.4L12 17.6 5.5 21.6l1.8-7.4-5.8-5 7.6-.6z" fill="#F6D3E1"></path></svg>
-              <span style="position: relative; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #7A6662">ГАЙД</span>
-              <span class="u" style="position: relative; font-weight: 600; font-size: 19px; line-height: 1.2">Лимфодренаж и рельеф без насилия</span>
-            </div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_plate.webp" alt="Гайд «Здоровая тарелка»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_glutes.webp" alt="Гайд «Ягодицы и плоский живот»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_kusach.webp" alt="Гайд «Кусачество»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 345px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_queen.webp" alt="Гайд «Королева своей жизни»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 243px; height: 345px; border-radius: 28px; overflow: hidden"><img src="images/g_menu.webp" alt="Гайд «Меню для твоего стройного тела»" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-            <div class="gc" style="flex: 0 0 278px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36"><img src="images/p_motiv.webp" alt="Подкаст «Ловушка мотивации»" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-            <div class="gc" style="flex: 0 0 236px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36"><img src="images/p_trig.webp" alt="Гид «Продукты-триггеры»" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-            <div class="gc" style="flex: 0 0 253px; height: 345px; border-radius: 28px; overflow: hidden; background: #212A36; margin-right: 0"><img src="images/p_sweet.webp" alt="Подборка сладостей" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block"></div>
-          </div>
-        
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== СТОИМОСТЬ ===== -->
-  <section id="d-price" class="wrap" style="padding-top: 60px; padding-bottom: 0">
-    <h2 class="u rv" style="margin: 0 0 36px; font-weight: 600; font-size: 40px; line-height: 1.15; text-transform: uppercase">Стоимость <span style="color: #D9798A">участия</span></h2>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
-      <article class="card rv" style="background: #FFFFFF; border-radius: 32px; padding: 56px 40px 46px; text-align: center; display: flex; flex-direction: column; align-items: center">
-        <h3 class="u" style="margin: 0; font-weight: 700; font-size: 26px; text-transform: uppercase">16–20 ноября</h3>
-        <p class="u" style="margin: 16px 0 0; font-weight: 700; font-size: 92px; line-height: 1; letter-spacing: -0.03em; color: #D9798A">5 900 ₽</p>
-        <p style="margin: 10px 0 0; font-size: 16px; font-weight: 700; color: #7A6662">≈ 215 BYN</p>
-        <p style="margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgba(42,33,31,0.1); width: 100%; font-size: 15.5px; line-height: 1.55; color: #5E4D49">Цена для тех, кто заходит в первые дни продаж</p>
-      </article>
-      <article class="card rv" style="background: #FFFFFF; border-radius: 32px; padding: 56px 40px 46px; text-align: center; display: flex; flex-direction: column; align-items: center">
-        <h3 class="u" style="margin: 0; font-weight: 700; font-size: 26px; text-transform: uppercase">21–23 ноября</h3>
-        <p class="u" style="margin: 16px 0 0; font-weight: 700; font-size: 92px; line-height: 1; letter-spacing: -0.03em; color: #2A211F">7 400 ₽</p>
-        <p style="margin: 10px 0 0; font-size: 16px; font-weight: 700; color: #7A6662">≈ 270 BYN</p>
-        <p style="margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgba(42,33,31,0.1); width: 100%; font-size: 15.5px; line-height: 1.55; color: #5E4D49">Последние дни перед стартом потока</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== СТАРТ ПОТОКА · гантели растворены в фон ===== -->
-  <section id="d-join" style="position: relative; margin-top: 80px; height: 640px">
-    <img src="images/dumb.webp" alt="" style="position: absolute; right: 0; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: 50% 52%; display: block; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-composite: intersect">
-    <div class="wrap" style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px">
-      <span class="rv" style="font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #7A6662">СТАРТ ПОТОКА</span>
-      <div class="rv" style="display: flex; align-items: flex-end; gap: 22px">
-        <span class="u big24" style="font-weight: 900; font-size: 190px; line-height: 0.82; letter-spacing: -0.05em">24</span>
-        <span style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px">
-          <span class="u" style="font-weight: 700; font-size: 46px; line-height: 1; color: #D9798A; text-transform: uppercase">ноября</span>
-          <span style="font-size: 15px; font-weight: 600; color: #7A6662">первый день потока</span>
-        </span>
-      </div>
-      <p class="rv" style="margin: 6px 0 0; font-size: 19px; line-height: 1.5; font-weight: 600; max-width: 440px">4 недели тренировок, питания и поддержки. Начинаем вместе</p>
-      <a class="rv" href="https://t.me/leranachevkina_bot" target="_blank" rel="noopener" style="margin-top: 10px; align-self: flex-start; height: 64px; padding: 0 44px; border-radius: 18px; background: #2A211F; color: #F7F2ED; font-weight: 800; font-size: 17px; text-decoration: none; display: inline-flex; align-items: center">Присоединиться</a>
-    </div>
-  </section>
-
-  <!-- ===== ВОПРОСЫ ===== -->
-  <section id="d-faq" class="wrap" style="padding-top: 80px; padding-bottom: 100px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 60px; align-items: start">
-    <div>
-      <h2 class="u" style="margin: 0; font-weight: 600; font-size: 40px; line-height: 1.15; text-transform: uppercase">Остались <span style="color: #D9798A">вопросы?</span></h2>
-      <p style="margin: 18px 0 26px; font-size: 16px; line-height: 1.55; color: #5E4D49; max-width: 360px">Собрала то, что чаще всего спрашивают на консультациях</p>
-      <a href="https://t.me/leranach" target="_blank" rel="noopener" style="height: 50px; padding: 0 24px; border-radius: 99px; background: #F2E1DF; color: #2A211F; font-weight: 700; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center">Не нашла ответ? Напиши мне</a>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 10px">
-      
-        <details class="qa" style="background: #FFFFFF; border-radius: 24px; padding: 0 26px">
-          <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 18px 0; font-weight: 700; font-size: 17px; line-height: 1.35">Как проходит поток?<span class="pl" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-          <p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #5E4D49; max-width: 640px">Старт 24 ноября, длится 4 недели. Все материалы лежат в закрытом канале, а в чате мы общаемся, делимся результатами и поддерживаем друг друга. Раз в неделю эфир, обратная связь от меня каждые 2–3 дня.</p>
-        </details>
-      
-        <details class="qa" style="background: #FFFFFF; border-radius: 24px; padding: 0 26px">
-          <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 18px 0; font-weight: 700; font-size: 17px; line-height: 1.35">Обязательно скидывать фото до и после?<span class="pl" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-          <p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #5E4D49; max-width: 640px">Нет. Фото нужны в первую очередь тебе, чтобы видеть прогресс, даже когда весы стоят. Можешь прислать их мне в личку, а не в общий чат, или не присылать вовсе.</p>
-        </details>
-      
-        <details class="qa" style="background: #FFFFFF; border-radius: 24px; padding: 0 26px">
-          <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 18px 0; font-weight: 700; font-size: 17px; line-height: 1.35">Нужно будет считать калории?<span class="pl" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-          <p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #5E4D49; max-width: 640px">Не обязательно. Можно идти по правилу тарелки и мерить порции ладонью, а можно считать, если тебе так спокойнее.</p>
-        </details>
-      
-        <details class="qa" style="background: #FFFFFF; border-radius: 24px; padding: 0 26px">
-          <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 18px 0; font-weight: 700; font-size: 17px; line-height: 1.35">Раньше не получалось. Почему сейчас получится?<span class="pl" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-          <p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #5E4D49; max-width: 640px">Здесь нет жёстких диет и марафона на силе воли. Ты ешь нормальную еду, тренируешься дома и не остаёшься одна: я рядом весь поток и вижу, где ты буксуешь.</p>
-        </details>
-      
-        <details class="qa" style="background: #FFFFFF; border-radius: 24px; padding: 0 26px">
-          <summary style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 76px; padding: 18px 0; font-weight: 700; font-size: 17px; line-height: 1.35">Что останется после потока?<span class="pl" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: #F2E1DF; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A211F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
-          <p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #5E4D49; max-width: 640px">Гайды, подкасты и записи эфиров остаются у тебя навсегда. Возвращайся к ним сколько угодно.</p>
-        </details>
-      
-    </div>
-  </section>
-
-  <!-- ===== ПОДВАЛ ===== -->
-  <footer style="background: #2A211F; color: #F7F2ED">
-    <div class="wrap" style="padding-top: 56px; padding-bottom: 44px; display: flex; flex-direction: column; gap: 36px">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 40px">
-        <span class="u" style="font-weight: 700; font-size: 20px">Leranachevkina<span style="color: #E8A3AF">.</span></span>
-        <nav style="display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 12px 48px; font-size: 14px">
-          <a href="privacy.html" style="color: #D9CBC6">Политика обработки персональных данных</a>
-          <a href="consent.html" style="color: #D9CBC6">Согласие на обработку персональных данных</a>
-          <a href="ads.html" style="color: #D9CBC6">Согласие на получение рассылки</a>
-          <a href="offer.html" style="color: #D9CBC6">Публичная оферта</a>
-        </nav>
-        <a href="https://t.me/leranach" target="_blank" rel="noopener" style="height: 46px; padding: 0 20px; border-radius: 14px; background: #E8C3C2; color: #2A211F; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center">Telegram</a>
-      </div>
-      <div style="padding-top: 22px; border-top: 1px solid rgba(247,242,237,0.12); display: flex; justify-content: space-between; font-size: 13px; color: #B8A8A3">
-        <span>ИП Начевкина Валерия Витальевна, УНП 791417634 · lera3vitalevna@gmail.com</span><span>© 2026 Leranachevkina. Все права защищены</span>
-      </div>
-    </div>
-  </footer>
-</div>
-</div>
-<script>document.querySelectorAll(".menu .drawer a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").open=false})});</script>
-</body>
-</html>
+const c=new Component();c.el=document.getElementById("R");c.componentDidMount();c.pre(c.el);const v=c.renderVals();document.querySelectorAll("[data-on]").forEach(n=>n.addEventListener("click",v[n.dataset.on]));</script>
+</body></html>
