@@ -9,7 +9,7 @@
     del: function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
   };
   var rnd = function () { var a = new Uint8Array(12); crypto.getRandomValues(a); return [].map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
-  var hover = matchMedia('(hover:hover)').matches;
+  var hover = matchMedia('(hover:hover)').matches, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   root.classList.add('js');
 
   /* метки */
@@ -25,15 +25,10 @@
   if (q.has('team')) ls.set('up_off', '1');
   track('view');
 
-  /* меню, буквы при наведении */
-  var links = $$('.hd nav a:not(.up)');
-  if (hover) links.forEach(function (a) {
-    var t = a.textContent; a.setAttribute('aria-label', t); a.textContent = '';
-    t.split('').forEach(function (c, i) { var s = D.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--n', i); for (var k = 0; k < 2; k++) { var x = D.createElement('s'); x.textContent = c; s.appendChild(x); } a.appendChild(s); });
-  });
+  var links = $$('.nl');
 
   /* появление и разделы */
-  var IO = W.IntersectionObserver, rs = $$('[data-r]');
+  var IO = W.IntersectionObserver, rs = $$('[data-r],.hl');
   if (IO) {
     var ro = new IO(function (es) { es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
     rs.forEach(function (n) { ro.observe(n); });
@@ -45,24 +40,88 @@
     $$('section[id]').forEach(function (n) { so.observe(n); });
   } else rs.forEach(function (n) { n.classList.add('in'); });
 
-  /* рамка, которая переходит между словами */
-  $$('.hl').forEach(function (h) {
-    var auto = h.hasAttribute('data-auto'); if (!hover && !auto) return;
-    var ws = $$('.w', h), f = D.createElement('i'), cur = -1, over = false, tm = 0; f.className = 'sf'; f.setAttribute('aria-hidden', 'true'); h.insertBefore(f, h.firstChild);
+  /* рамка, которая переезжает за курсором от слова к слову */
+  $$('h1,h2.hl').forEach(function (h) {
+    var ws = $$('.w', h); if (!ws.length) return;
+    var auto = h.classList.contains('auto'); if (!hover && !auto) return;
+    var f = D.createElement('i'), cur = -1, over = false, tm = 0; f.className = 'sf'; f.setAttribute('aria-hidden', 'true'); h.insertBefore(f, h.firstChild);
     var to = function (i) {
-      var w = ws[i], first = cur < 0; if (i === cur) return;
-      if (first) f.style.transition = 'opacity .3s';
-      var wd = w.offsetWidth + 8; f.style.setProperty('--d', (wd - 2) + 'px'); f.style.width = wd + 'px'; f.style.height = (w.offsetHeight + 2) + 'px'; f.style.transform = 'translate(' + (w.offsetLeft - 4) + 'px,' + (w.offsetTop - 1) + 'px)'; f.style.opacity = 1;
+      if (i === cur) return; var w = ws[i], first = cur < 0;
+      if (first) f.style.transition = 'opacity .45s';
+      f.style.width = (w.offsetWidth + 12) + 'px'; f.style.height = (w.offsetHeight + 2) + 'px'; f.style.transform = 'translate(' + (w.offsetLeft - 6) + 'px,' + (w.offsetTop - 1) + 'px)';
       if (first) { f.getBoundingClientRect(); f.style.transition = ''; }
-      ws.forEach(function (x, k) { x.classList.toggle('on', k === i); }); cur = i;
+      f.style.opacity = 1; ws.forEach(function (x, k) { x.classList.toggle('on', k === i); }); cur = i;
     };
     var off = function () { f.style.opacity = 0; ws.forEach(function (x) { x.classList.remove('on'); }); cur = -1; };
     if (hover) { ws.forEach(function (w, i) { w.addEventListener('pointerenter', function () { over = true; to(i); }); }); h.addEventListener('pointerleave', function () { over = false; if (!auto) off(); }); }
-    if (auto && IO && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-      var k = 0; new IO(function (es) { clearInterval(tm); if (es[0].isIntersecting) { var go = function () { if (!over) to(k++ % ws.length); }; setTimeout(go, 500); tm = setInterval(go, 3200); } }, { threshold: .6 }).observe(h);
+    if (auto && IO && !calm) {
+      var big = ws.filter(function (n) { return n.textContent.trim().length > 3; }), k = 0;
+      new IO(function (es) { clearInterval(tm); if (es[0].isIntersecting) { var go = function () { if (!over && !D.hidden) to(ws.indexOf(big[k++ % big.length])); }; setTimeout(go, 1200); tm = setInterval(go, 3600); } }, { threshold: .5 }).observe(h);
     }
     var vw = innerWidth; W.addEventListener('resize', function () { if (innerWidth === vw) return; vw = innerWidth; var i = cur; off(); if (i >= 0) to(i); }, { passive: true });
   });
+
+  /* кнопки наклоняются за курсором */
+  if (hover && !calm) (function () {
+    var cur = null, ev = null, tick = 0;
+    var reset = function (n) { n.classList.remove('hov'); ['--rx', '--ry', '--s'].forEach(function (k) { n.style.removeProperty(k); }); };
+    var draw = function () {
+      tick = 0; var e = ev, n = e.target.closest ? e.target.closest('[data-press]') : null;
+      if (cur && cur !== n) reset(cur); cur = n; if (!n) return;
+      var r = n.getBoundingClientRect(), x = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)), y = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)), s = n.style;
+      n.classList.add('hov'); s.setProperty('--ry', (x * Math.min(16, 2200 / r.width)).toFixed(2) + 'deg'); s.setProperty('--rx', (-y * 13).toFixed(2) + 'deg'); s.setProperty('--s', '.975'); s.setProperty('--mx', (e.clientX - r.left) + 'px'); s.setProperty('--my', (e.clientY - r.top) + 'px');
+    };
+    D.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; ev = e; if (!tick) tick = requestAnimationFrame(draw); }, { passive: true });
+  })();
+
+  /* прокрутка: модули, предметы, телефон, подвал. Размеры меряем один раз, не каждый кадр */
+  (function () {
+    var hd = $('.hd'), stick = $('[data-stick]'), hold = $('.hold'), panels = $$('[data-panel]'), par = $$('[data-par]'), ph = $('[data-phone]'), sheet = $('[data-sheet]'), word = $('.fword');
+    var g = {}, tick = 0, forced = null, forcedY = 0, near = false, stepT = 0, lastT = 0, lastAbs = 0;
+    var top = function (n) { var t = 0; while (n) { t += n.offsetTop; n = n.offsetParent; } return t; };
+    var measure = function () {
+      g.vh = innerHeight; g.pc = innerWidth > 900; g.top = top(stick) - 84; g.step = (stick.offsetHeight - hold.offsetHeight) / 3; g.end = g.top + g.step * 3;
+      g.par = par.map(function (n) { var p = n.parentElement; return { n: n, t: top(p), h: p.offsetHeight }; });
+      g.ph = top(ph); g.phd = Math.min(ph.offsetHeight * .95, innerHeight * .8); g.ft = top(sheet.parentElement); g.fh = sheet.parentElement.offsetHeight; draw();
+    };
+    var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+    var draw = function () {
+      tick = 0; var y = scrollY; hd.classList.toggle('sc', y > 24);
+      if (g.pc) {
+        if (forced != null && Math.abs(y - forcedY) > 40) forced = null;
+        var k = forced != null ? forced : Math.round(Math.min(3, Math.max(0, (y - g.top) / g.step)));
+        if (k !== g.k) { g.k = k; panels.forEach(function (n, i) { n.classList.toggle('cur', i === k); n.classList.toggle('past', i < k); }); }
+        g.par.forEach(function (p) { var b = p.t - y; if (b < g.vh && b + p.h > 0) p.n.style.translate = '0 ' + Math.round(b * .1) + 'px'; });
+      }
+      if (calm) return;
+      var a = 1 - clamp((y + g.vh - g.ph) / g.phd); if (a !== g.a) { g.a = a; ph.style.setProperty('--q', a.toFixed(4)); }
+      var q = 1 - clamp((y + g.vh - g.ft) / Math.min(g.fh, g.vh * .92)); if (q !== g.q) { g.q = q; sheet.style.setProperty('--q', q.toFixed(4)); }
+      word.classList.toggle('up', q < .62);
+    };
+    var ask = function () { if (!tick) tick = requestAnimationFrame(draw); };
+    W.addEventListener('scroll', ask, { passive: true }); W.addEventListener('resize', measure, { passive: true }); W.addEventListener('load', measure);
+    if (W.ResizeObserver) new ResizeObserver(measure).observe(D.body);
+    if (D.fonts) D.fonts.ready.then(measure);
+    if (calm) word.classList.add('up');
+    var jump = function (y) { W.scrollTo({ top: y, behavior: 'instant' }); };
+    $$('.tab').forEach(function (b) { b.addEventListener('click', function () { var k = +b.dataset.on.slice(2), t = g.top + g.step * k; forced = k; forcedY = scrollY; jump(t); setTimeout(function () { if (Math.abs(scrollY - t) < 6) forced = null; }, 80); }); });
+    /* колесо листает модули по одному. Слушаем его только рядом с модулями, чтобы остальная страница ехала сама */
+    var wheel = function (e) {
+      if (!g.pc || e.ctrlKey || $('#reg').open || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var d = e.deltaY * (e.deltaMode === 1 ? 32 : 1), abs = Math.abs(d), now = performance.now(), y = scrollY;
+      var fresh = now - lastT > 160 || (now - stepT > 450 && abs > lastAbs * 1.6 && abs > 24) || (now - stepT > 700 && abs >= 60); lastT = now; lastAbs = abs;
+      if (y >= g.top - 2 && y <= g.end + 2) {
+        var n = Math.round((y - g.top) / g.step) + Math.sign(d);
+        if (!fresh || now - stepT < 380) { e.preventDefault(); return; }
+        if (n < 0 || n > 3) return; e.preventDefault(); stepT = now; jump(g.top + g.step * n);
+      } else if ((y < g.top && d > 0 && y + d >= g.top) || (y > g.end && d < 0 && y + d <= g.end)) { e.preventDefault(); stepT = now; jump(y < g.top ? g.top : g.end); }
+    };
+    var arm = function (on) { if (on === near) return; near = on; if (on) W.addEventListener('wheel', wheel, { passive: false }); else W.removeEventListener('wheel', wheel, { passive: false }); };
+    if (IO) new IO(function (es) { arm(es[0].isIntersecting); }, { rootMargin: '60% 0px 60% 0px' }).observe(stick); else arm(true);
+    measure();
+  })();
+
+  $$('[data-more]').forEach(function (b) { b.addEventListener('click', function () { var p = b.closest('.plan'), on = p.classList.toggle('open'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Свернуть' : 'Еще ' + $$('li.x', p).length + ' внутри'; }); });
 
   /* вопросы, открыт только один */
   var qs = $$('.q');
