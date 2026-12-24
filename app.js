@@ -76,8 +76,8 @@
 
   /* прокрутка: модули, предметы, телефон, подвал. Размеры меряем один раз, не каждый кадр */
   (function () {
-    var hd = $('.hd'), stick = $('[data-stick]'), hold = $('.hold'), panels = $$('[data-panel]'), par = $$('[data-par]'), ph = $('[data-phone]'), sheet = $('[data-sheet]'), word = $('.fword');
-    var g = {}, tick = 0, forced = null, forcedY = 0, near = false, stepT = 0, lastT = 0, lastAbs = 0;
+    var hd = $('.hd'), stick = $('[data-stick]'), hold = $('.hold'), panels = $$('[data-panel]'), par = $$('[data-par]'), ph = $('[data-phone]'), sheet = $('[data-sheet]');
+    var g = {}, tick = 0, forced = null, forcedY = 0, near = false, stepT = 0, lastT = 0;
     var top = function (n) { var t = 0; while (n) { t += n.offsetTop; n = n.offsetParent; } return t; };
     var measure = function () {
       g.vh = innerHeight; g.pc = innerWidth > 900; g.top = top(stick) - 84; g.step = (stick.offsetHeight - hold.offsetHeight) / 3; g.end = g.top + g.step * 3;
@@ -94,27 +94,39 @@
         g.par.forEach(function (p) { var b = p.t - y; if (b < g.vh && b + p.h > 0) p.n.style.translate = '0 ' + Math.round(b * .1) + 'px'; });
       }
       if (calm) return;
-      var a = 1 - clamp((y + g.vh - g.ph) / g.phd); if (a !== g.a) { g.a = a; ph.style.setProperty('--q', a.toFixed(4)); }
-      var q = 1 - clamp((y + g.vh - g.ft) / Math.min(g.fh, g.vh * .92)); if (q !== g.q) { g.q = q; sheet.style.setProperty('--q', q.toFixed(4)); }
-      word.classList.toggle('up', q < .62);
+      g.a = 1 - clamp((y + g.vh - g.ph) / g.phd); g.q = 1 - clamp((y + g.vh - g.ft) / Math.min(g.fh, g.vh * .92)); glide();
+    };
+    /* телефон и подвал догоняют прокрутку мягко, без рывков от колеса */
+    var ca = 1, cq = 1, run = 0, last = 0;
+    var glide = function () { if (!run) { last = performance.now(); run = requestAnimationFrame(step); } };
+    var step = function () {
+      var now = performance.now(), dt = Math.max(1, Math.min(50, now - last)), f = 1 - Math.exp(-dt / 110); last = now; run = 0;
+      ca = clamp(ca + (g.a - ca) * f); cq = clamp(cq + (g.q - cq) * f); if (Math.abs(g.a - ca) < .0008) ca = g.a; if (Math.abs(g.q - cq) < .0008) cq = g.q;
+      ph.style.setProperty('--q', ca.toFixed(4)); sheet.style.setProperty('--q', cq.toFixed(4));
+      if (ca !== g.a || cq !== g.q) run = requestAnimationFrame(step);
     };
     var ask = function () { if (!tick) tick = requestAnimationFrame(draw); };
     W.addEventListener('scroll', ask, { passive: true }); W.addEventListener('resize', measure, { passive: true }); W.addEventListener('load', measure);
     if (W.ResizeObserver) new ResizeObserver(measure).observe(D.body);
     if (D.fonts) D.fonts.ready.then(measure);
-    if (calm) word.classList.add('up');
     var jump = function (y) { W.scrollTo({ top: y, behavior: 'instant' }); };
     $$('.tab').forEach(function (b) { b.addEventListener('click', function () { var k = +b.dataset.on.slice(2), t = g.top + g.step * k; forced = k; forcedY = scrollY; jump(t); setTimeout(function () { if (Math.abs(scrollY - t) < 6) forced = null; }, 80); }); });
     /* колесо листает модули по одному. Слушаем его только рядом с модулями, чтобы остальная страница ехала сама */
+    var hist = [], mean = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / (a.length || 1); };
+    var intent = function (abs, now) {
+      if (now - lastT > 140) { hist = [abs]; return true; }
+      hist.push(abs); if (hist.length > 12) hist.shift(); if (hist.length < 6) return false;
+      var a = mean(hist.slice(-3)), b = mean(hist.slice(-9, -3));
+      return a > 10 && a > b * 1.3 || now - stepT > 900 && a > 14 && a >= b * .99; /* новый толчок или палец все еще ведет, но не инерция */
+    };
     var wheel = function (e) {
       if (!g.pc || e.ctrlKey || $('#reg').open || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      var d = e.deltaY * (e.deltaMode === 1 ? 32 : 1), abs = Math.abs(d), now = performance.now(), y = scrollY;
-      var fresh = now - lastT > 160 || (now - stepT > 450 && abs > lastAbs * 1.6 && abs > 24) || (now - stepT > 700 && abs >= 60); lastT = now; lastAbs = abs;
+      var d = e.deltaY * (e.deltaMode === 1 ? 32 : 1), now = performance.now(), y = scrollY, go = intent(Math.abs(d), now); lastT = now;
       if (y >= g.top - 2 && y <= g.end + 2) {
         var n = Math.round((y - g.top) / g.step) + Math.sign(d);
-        if (!fresh || now - stepT < 380) { e.preventDefault(); return; }
-        if (n < 0 || n > 3) return; e.preventDefault(); stepT = now; jump(g.top + g.step * n);
-      } else if ((y < g.top && d > 0 && y + d >= g.top) || (y > g.end && d < 0 && y + d <= g.end)) { e.preventDefault(); stepT = now; jump(y < g.top ? g.top : g.end); }
+        if (now - stepT < 520 || !go) { e.preventDefault(); return; }
+        if (n < 0 || n > 3) return; e.preventDefault(); stepT = now; hist = []; jump(g.top + g.step * n);
+      } else if ((y < g.top && d > 0 && y + d >= g.top) || (y > g.end && d < 0 && y + d <= g.end)) { e.preventDefault(); stepT = now; hist = []; jump(y < g.top ? g.top : g.end); }
     };
     var arm = function (on) { if (on === near) return; near = on; if (on) W.addEventListener('wheel', wheel, { passive: false }); else W.removeEventListener('wheel', wheel, { passive: false }); };
     if (IO) new IO(function (es) { arm(es[0].isIntersecting); }, { rootMargin: '60% 0px 60% 0px' }).observe(stick); else arm(true);
