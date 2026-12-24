@@ -102,11 +102,12 @@
     var step = function () {
       var now = performance.now(), dt = Math.max(1, Math.min(50, now - last)), f = 1 - Math.exp(-dt / 110); last = now; run = 0;
       ca = clamp(ca + (g.a - ca) * f); cq = clamp(cq + (g.q - cq) * f); if (Math.abs(g.a - ca) < .0008) ca = g.a; if (Math.abs(g.q - cq) < .0008) cq = g.q;
-      ph.style.setProperty('--q', ca.toFixed(4)); sheet.style.setProperty('--q', cq.toFixed(4));
+      if (innerWidth > 600) ph.style.setProperty('--q', ca.toFixed(4)); sheet.style.setProperty('--q', cq.toFixed(4));
       if (ca !== g.a || cq !== g.q) run = requestAnimationFrame(step);
     };
     var ask = function () { if (!tick) tick = requestAnimationFrame(draw); };
     W.addEventListener('scroll', ask, { passive: true }); W.addEventListener('resize', measure, { passive: true }); W.addEventListener('load', measure);
+    if (IO) { var up = new IO(function (es) { if (es[0].isIntersecting || es[0].boundingClientRect.top < 0) { ph.classList.add('up'); up.disconnect(); } }, { rootMargin: '0px 0px -14% 0px' }); up.observe(ph); } else ph.classList.add('up');
     if (W.ResizeObserver) new ResizeObserver(measure).observe(D.body);
     if (D.fonts) D.fonts.ready.then(measure);
     var jump = function (y) { W.scrollTo({ top: y, behavior: 'instant' }); };
