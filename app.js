@@ -144,8 +144,8 @@
     var place = function () { if (innerWidth === vw) return; vw = innerWidth; if (phone()) box.scrollTo({ left: at(cur < 0 ? start : cur), behavior: 'instant' }); };
     tabs.forEach(function (t, i) { t.addEventListener('click', function () { box.scrollTo({ left: at(i), behavior: calm ? 'instant' : 'smooth' }); }); });
     /* страховка: если браузер остановил ленту между карточками, доводим до ближайшей */
-    var held = false, idle = 0, settle = function () { clearTimeout(idle); idle = setTimeout(function () { if (held || !phone()) return; see(); var x = Math.min(at(cur), box.scrollWidth - box.clientWidth); if (Math.abs(box.scrollLeft - x) > 3) box.scrollTo({ left: x, behavior: calm ? 'instant' : 'smooth' }); }, 200); };
-    box.addEventListener('touchstart', function () { held = true; }, { passive: true });
+    var held = false, idle = 0, from = 0, base = null, settle = function () { clearTimeout(idle); idle = setTimeout(function () { if (held || !phone()) return; see(); var k = cur, dx = box.scrollLeft - from; if (base != null && k === base && Math.abs(dx) > 40) k = Math.min(items.length - 1, Math.max(0, k + (dx > 0 ? 1 : -1))); base = null; var x = Math.min(at(k), box.scrollWidth - box.clientWidth); if (Math.abs(box.scrollLeft - x) > 3) box.scrollTo({ left: x, behavior: calm ? 'instant' : 'smooth' }); }, 200); };
+    box.addEventListener('touchstart', function () { held = true; from = box.scrollLeft; base = cur; }, { passive: true });
     ['touchend', 'touchcancel'].forEach(function (n) { box.addEventListener(n, function (e) { held = e.touches.length > 0; settle(); }, { passive: true }); });
     box.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(see); settle(); }, { passive: true });
     W.addEventListener('resize', place, { passive: true }); mark(start); place();
