@@ -107,7 +107,12 @@
     };
     var ask = function () { if (!tick) tick = requestAnimationFrame(draw); };
     W.addEventListener('scroll', ask, { passive: true }); W.addEventListener('resize', measure, { passive: true }); W.addEventListener('load', measure);
-    if (IO) { var up = new IO(function (es) { if (es[0].isIntersecting || es[0].boundingClientRect.top < 0) { ph.classList.add('up'); up.disconnect(); } }, { rootMargin: '0px 0px -14% 0px' }); up.observe(ph); } else ph.classList.add('up');
+    /* телефон и подвал выезжают сами, когда до них долистали, и повторяют выезд при каждом проходе вниз */
+    [[ph, '-26%'], [sheet.parentElement, '-20%']].forEach(function (p) {
+      var n = p[0]; if (!IO) { n.classList.add('up'); return; }
+      new IO(function (es) { es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) n.classList.add('up'); }); }, { rootMargin: '0px 0px ' + p[1] + ' 0px' }).observe(n);
+      new IO(function (es) { es.forEach(function (e) { if (!e.isIntersecting && e.boundingClientRect.top > 0) n.classList.remove('up'); }); }).observe(n);
+    });
     if (W.ResizeObserver) new ResizeObserver(measure).observe(D.body);
     if (D.fonts) D.fonts.ready.then(measure);
     var jump = function (y) { W.scrollTo({ top: y, behavior: 'instant' }); };
