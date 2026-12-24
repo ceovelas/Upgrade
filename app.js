@@ -133,25 +133,10 @@
     measure();
   })();
 
-  $$('[data-more]').forEach(function (b) { b.addEventListener('click', function () { var p = b.closest('.plan'), on = p.classList.toggle('open'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Свернуть' : 'Еще ' + $$('li.x', p).length + ' внутри'; }); });
+  $$('[data-more]').forEach(function (b) { b.addEventListener('click', function () { var p = b.closest('.plan'), on = p.classList.toggle('open'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Свернуть' : 'Еще ' + $$('li.x,li.mx', p).length + ' внутри'; }); });
 
-  /* телефон: ленты модулей и тарифов листаются пальцем, вкладки сверху показывают, где ты */
-  var strip = function (box, items, tabs, start) {
-    var cur = -1, tick = 0, vw = 0, phone = function () { return innerWidth <= 600; };
-    var at = function (i) { return items[i].offsetLeft - items[0].offsetLeft; };
-    var mark = function (i) { if (i === cur) return; cur = i; tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-pressed', k === i); }); };
-    var see = function () { tick = 0; if (!phone()) return; var b = 0, x = box.scrollLeft; items.forEach(function (n, i) { if (Math.abs(at(i) - x) < Math.abs(at(b) - x)) b = i; }); if (x >= box.scrollWidth - box.clientWidth - 2) b = items.length - 1; mark(b); };
-    var place = function () { if (innerWidth === vw) return; vw = innerWidth; if (phone()) box.scrollTo({ left: at(cur < 0 ? start : cur), behavior: 'instant' }); };
-    tabs.forEach(function (t, i) { t.addEventListener('click', function () { box.scrollTo({ left: at(i), behavior: calm ? 'instant' : 'smooth' }); }); });
-    /* страховка: если браузер остановил ленту между карточками, доводим до ближайшей */
-    var held = false, idle = 0, from = 0, base = null, settle = function () { clearTimeout(idle); idle = setTimeout(function () { if (held || !phone()) return; see(); var k = cur, dx = box.scrollLeft - from; if (base != null && k === base && Math.abs(dx) > 40) k = Math.min(items.length - 1, Math.max(0, k + (dx > 0 ? 1 : -1))); base = null; var x = Math.min(at(k), box.scrollWidth - box.clientWidth); if (Math.abs(box.scrollLeft - x) > 3) box.scrollTo({ left: x, behavior: calm ? 'instant' : 'smooth' }); }, 200); };
-    box.addEventListener('touchstart', function () { held = true; from = box.scrollLeft; base = cur; }, { passive: true });
-    ['touchend', 'touchcancel'].forEach(function (n) { box.addEventListener(n, function (e) { held = e.touches.length > 0; settle(); }, { passive: true }); });
-    box.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(see); settle(); }, { passive: true });
-    W.addEventListener('resize', place, { passive: true }); mark(start); place();
-  };
-  strip($('.hold'), $$('[data-panel]'), $$('[data-tabs=mod] .mt'), 0);
-  strip($('.plans'), $$('.plans .pw'), $$('[data-tabs=plans] .mt'), 1);
+  /* телефон: остальные отзывы по кнопке */
+  $('.rmore').addEventListener('click', function () { $('.rvs').classList.add('all'); this.hidden = true; track('more_reviews'); });
 
   /* вопросы, открыт только один */
   var qs = $$('.q');
