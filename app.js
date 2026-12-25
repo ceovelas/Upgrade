@@ -170,7 +170,7 @@
   $('.rx', m).addEventListener('click', close); var dn = null; m.addEventListener('pointerdown', function (e) { dn = e.target; }); m.addEventListener('click', function (e) { if (e.target === m && dn === m) close(); });
   $$('.chips button', m).forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); next.disabled = !ok(); }); });
   back.addEventListener('click', function () { show(Math.max(0, N - 1)); });
-  bot.addEventListener('click', function () { track('bot_click'); });
+  var went = false; bot.addEventListener('click', function () { went = true; track('bot_click'); });
   nm.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ct.focus(); } });
   fm.addEventListener('input', function () { err.textContent = ''; });
   fm.addEventListener('submit', function (e) {
@@ -181,7 +181,11 @@
     if (fm.elements.website.value) { finish(name, token); return; }
     var row = { token: token, name: name, contact: ct.value.trim(), goal: sel('goals').join(', '), obstacle: sel('blocks').join(', '), tariff: tariff }; K.forEach(function (k) { row[k] = utm[k] || null; });
     ls.set('up_wait', JSON.stringify(row)); busy = true; back.disabled = next.disabled = true; next.textContent = 'Записываю';
-    var done = function (saved) { busy = back.disabled = false; if (saved) ls.del('up_wait'); ls.set('up_done', JSON.stringify({ n: name, t: token })); track('signup', tariff || 'none'); finish(name, token); };
+    var done = function (saved) { busy = back.disabled = false; if (saved) ls.del('up_wait'); ls.set('up_done', JSON.stringify({ n: name, t: token })); track('signup', tariff || 'none'); finish(name, token);
+      /* после заявки сами открываем бота, кнопка остается запасной */
+      $('.st.done p', m).textContent = 'Сейчас откроется Telegram. Нажми там «Старт», и бот сразу пришлет гайд «Здоровая тарелка»';
+      setTimeout(function () { if (!m.hasAttribute('open') || went) return; went = true; track('bot_click', 'auto'); location.href = bot.href; }, 1500);
+    };
     var send = function (left) { return post('upgrade_signups', row).then(function (r) { if (r.ok || r.status === 409) return true; throw 0; }).catch(function () { return left ? new Promise(function (z) { setTimeout(z, 900); }).then(function () { return send(left - 1); }) : false; }); };
     Promise.race([send(2), new Promise(function (z) { setTimeout(function () { z(false); }, 9000); })]).then(done);
   });
