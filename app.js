@@ -161,9 +161,10 @@
   };
   var finish = function (name, token) { $('.nm', m).textContent = name; bot.href = BOT + '?start=' + token + (tariff ? '_' + tariff : ''); show(4); };
   var open = function (t) {
-    tariff = t || tariff; skip = !!t; if (t) $$('.tpick button', m).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === t); }); if (skip && N === 2) N = 3; var d = null; try { d = JSON.parse(ls.get('up_done') || 'null'); } catch (e) {}
+    if (N > 3) { N = 0; tariff = ''; fm.reset(); $$('.chips button', m).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); }
+    tariff = t || tariff; skip = !!t; if (t) $$('.tpick button', m).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === t); }); if (skip && N === 2) N = 3;
     if (m.showModal) m.showModal(); else m.setAttribute('open', '');
-    if (d && d.t) finish(d.n, d.t); else show(N > 3 ? 0 : N);
+    show(N > 3 ? 0 : N);
   };
   var close = function () { if (m.close) m.close(); else m.removeAttribute('open'); };
   D.addEventListener('click', function (e) { var a = e.target.closest('[data-reg]'); if (!a) return; e.preventDefault(); var s = a.closest('section,header'); track('cta_click', ((a.dataset.t || '') + ' ' + ((s && s.id) || 'header')).trim()); open(a.dataset.t); });
@@ -181,7 +182,7 @@
     if (fm.elements.website.value) { finish(name, token); return; }
     var row = { token: token, name: name, contact: ct.value.trim(), goal: sel('goals').join(', '), obstacle: sel('blocks').join(', '), tariff: tariff }; K.forEach(function (k) { row[k] = utm[k] || null; });
     ls.set('up_wait', JSON.stringify(row)); busy = true; back.disabled = next.disabled = true; next.textContent = 'Записываю';
-    var done = function (saved) { busy = back.disabled = false; if (saved) ls.del('up_wait'); ls.set('up_done', JSON.stringify({ n: name, t: token })); track('signup', tariff || 'none'); finish(name, token);
+    var done = function (saved) { busy = back.disabled = false; if (saved) ls.del('up_wait'); ls.del('up_done'); went = false; track('signup', tariff || 'none'); finish(name, token);
       /* после заявки сами открываем бота, кнопка остается запасной */
       $('.st.done p', m).textContent = 'Сейчас откроется Telegram. Нажми там «Старт», и бот сразу пришлет гайд «Здоровая тарелка»';
       setTimeout(function () { if (!m.hasAttribute('open') || went) return; went = true; track('bot_click', 'auto'); location.href = bot.href; }, 1500);
