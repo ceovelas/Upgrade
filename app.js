@@ -149,32 +149,32 @@
   qs.forEach(function (n) { $('button', n).addEventListener('click', function () { var on = !n.classList.contains('on'); qs.forEach(function (x) { var y = x === n && on; x.classList.toggle('on', y); $('button', x).setAttribute('aria-expanded', y); }); if (on) track('faq', $('button', n).id); }); });
 
   /* анкета */
-  var m = $('#reg'), fm = $('form', m), st = $$('.st', m), next = $('.next', m), back = $('.back', m), err = $('.err', m), bar = $('.bar i', m), nm = fm.elements.name, ct = fm.elements.contact, bot = $('.bot', m), N = 0, tariff = '', busy = false;
+  var m = $('#reg'), fm = $('form', m), st = $$('.st', m), next = $('.next', m), back = $('.back', m), err = $('.err', m), bar = $('.bar i', m), nm = fm.elements.name, ct = fm.elements.contact, bot = $('.bot', m), N = 0, tariff = '', skip = false, busy = false, LB = ['0', '1', 'tariff', '2', '3'];
   var sel = function (f) { return $$('[data-f=' + f + '] [aria-pressed=true]', m).map(function (b) { return b.textContent; }); };
-  var ok = function () { return N === 0 ? sel('goals').length > 0 : N === 1 ? sel('blocks').length > 0 : nm.value.trim().length > 1 && ct.value.trim().replace(/^@/, '').length > 2; };
+  var ok = function () { return N === 0 ? sel('goals').length > 0 : N === 1 ? sel('blocks').length > 0 : N === 2 ? sel('tariff').length > 0 : nm.value.trim().length > 1 && ct.value.trim().replace(/^@/, '').length > 2; };
   var show = function (n, silent) {
-    N = n; err.textContent = ''; st.forEach(function (s, i) { s.classList.toggle('on', i === n); }); m.classList.toggle('isdone', n === 3); m.classList.toggle('last', n === 2);
-    bar.style.transform = 'scaleX(' + Math.min(1, (n + 1) / 3) + ')'; back.hidden = n === 0; next.textContent = n === 2 ? 'Записаться бесплатно' : 'Далее'; next.disabled = n < 2 && !ok(); m.scrollTop = 0;
+    N = n; err.textContent = ''; st.forEach(function (s, i) { s.classList.toggle('on', i === n); }); m.classList.toggle('isdone', n === 4); m.classList.toggle('last', n === 3);
+    bar.style.transform = 'scaleX(' + Math.min(1, (skip && n > 2 ? n : n + 1) / (skip ? 3 : 4)) + ')'; back.hidden = n === 0; next.textContent = n === 3 ? 'Записаться бесплатно' : 'Далее'; next.disabled = n < 3 && !ok(); m.scrollTop = 0;
     m.setAttribute('aria-label', $('h3', st[n]).textContent); m.removeAttribute('aria-labelledby');
     if (m.hasAttribute('open')) { var hd = $('h3', st[n]); hd.tabIndex = -1; hd.focus({ preventScroll: true }); }
-    if (!silent) track('form_step', String(n));
+    if (!silent) track('form_step', LB[n]);
   };
-  var finish = function (name, token) { $('.nm', m).textContent = name; bot.href = BOT + '?start=' + token + (tariff ? '_' + tariff : ''); show(3); };
+  var finish = function (name, token) { $('.nm', m).textContent = name; bot.href = BOT + '?start=' + token + (tariff ? '_' + tariff : ''); show(4); };
   var open = function (t) {
-    tariff = t || tariff; var d = null; try { d = JSON.parse(ls.get('up_done') || 'null'); } catch (e) {}
+    tariff = t || tariff; skip = !!t; if (t) $$('.tpick button', m).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === t); }); if (skip && N === 2) N = 3; var d = null; try { d = JSON.parse(ls.get('up_done') || 'null'); } catch (e) {}
     if (m.showModal) m.showModal(); else m.setAttribute('open', '');
-    if (d && d.t) finish(d.n, d.t); else show(N > 2 ? 0 : N);
+    if (d && d.t) finish(d.n, d.t); else show(N > 3 ? 0 : N);
   };
   var close = function () { if (m.close) m.close(); else m.removeAttribute('open'); };
   D.addEventListener('click', function (e) { var a = e.target.closest('[data-reg]'); if (!a) return; e.preventDefault(); var s = a.closest('section,header'); track('cta_click', ((a.dataset.t || '') + ' ' + ((s && s.id) || 'header')).trim()); open(a.dataset.t); });
   $('.rx', m).addEventListener('click', close); var dn = null; m.addEventListener('pointerdown', function (e) { dn = e.target; }); m.addEventListener('click', function (e) { if (e.target === m && dn === m) close(); });
-  $$('.chips button', m).forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); next.disabled = !ok(); }); });
-  back.addEventListener('click', function () { show(Math.max(0, N - 1)); });
+  $$('.chips button', m).forEach(function (b) { b.addEventListener('click', function () { if (b.parentNode.dataset.f === 'tariff') { $$('.tpick button', m).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); tariff = b.dataset.v; } else b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); next.disabled = !ok(); }); });
+  back.addEventListener('click', function () { show(Math.max(0, N - (skip && N === 3 ? 2 : 1))); });
   var went = false; bot.addEventListener('click', function () { went = true; track('bot_click'); });
   nm.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ct.focus(); } });
   fm.addEventListener('input', function () { err.textContent = ''; });
   fm.addEventListener('submit', function (e) {
-    e.preventDefault(); if (busy) return; if (N < 2) { if (ok()) show(N + 1); return; } if (N > 2) return;
+    e.preventDefault(); if (busy) return; if (N < 3) { if (ok()) show(N + (skip && N === 1 ? 2 : 1)); return; } if (N > 3) return;
     if (nm.value.trim().length < 2) { err.textContent = 'Напиши имя, чтобы я знала, как к тебе обращаться'; nm.focus(); return; }
     if (!ok()) { err.textContent = 'Напиши свой ник в Telegram или Instagram'; ct.focus(); return; }
     var token = rnd().slice(0, 20), name = nm.value.trim();
